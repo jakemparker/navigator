@@ -227,9 +227,4 @@ void OGLContext::SetCullingEnabled(bool enabled)
     GLFunctions::glDisable(gl_const::GLCullFace);
 }
 
-uint32_t OGLContext::GetMaxTextureArrayLayers() const
-{
-  // TODO
-  return 1;
-}
 }  // namespace dp
