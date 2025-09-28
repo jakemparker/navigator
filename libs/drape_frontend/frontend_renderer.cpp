@@ -176,7 +176,8 @@ private:
 FrontendRenderer::FrontendRenderer(Params && params)
   : BaseRenderer(ThreadsCommutator::RenderThread, params)
   , m_tileBackgroundRenderer(new TileBackgroundRenderer(std::move(params.m_tileBackgroundReadFn),
-                                                        std::move(params.m_cancelTileBackgroundReadingFn)))
+                                                        std::move(params.m_cancelTileBackgroundReadingFn),
+                                                        params.m_backgroundMode))
   , m_trafficRenderer(new TrafficRenderer())
   , m_transitSchemeRenderer(new TransitSchemeRenderer())
   , m_drapeApiRenderer(new DrapeApiRenderer())
@@ -1007,7 +1008,10 @@ void FrontendRenderer::AcceptMessage(ref_ptr<Message> message)
   case Message::Type::SetTileBackgroundMode:
   {
     ref_ptr<SetTileBackgroundModeMessage> msg = message;
+    auto const prevMode = m_tileBackgroundRenderer->GetBackgroundMode();
     m_tileBackgroundRenderer->SetBackgroundMode(m_context, msg->GetMode());
+    if (prevMode != m_tileBackgroundRenderer->GetBackgroundMode())
+      InvalidateRect(m_userEventStream.GetCurrentScreen().ClipRect());
     break;
   }
 

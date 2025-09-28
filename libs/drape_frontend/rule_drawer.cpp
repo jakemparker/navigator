@@ -317,7 +317,8 @@ void RuleDrawer::ProcessAreaAndPointStyle(FeatureType & f, Stylist const & s, TI
     isBuilding = false;
 
   ApplyAreaFeature apply(m_context->GetTileKey(), insertShape, f, m_currentScaleGtoP, isBuilding,
-                         areaMinHeight /* minPosZ */, areaHeight /* posZ */, s.GetCaptionDescription());
+                         areaMinHeight /* minPosZ */, areaHeight /* posZ */, s.GetCaptionDescription(),
+                         m_context->GetBackgroundMode());
 
   if (!skipTriangles && (s.m_areaRule || s.m_hatchingRule))
   {

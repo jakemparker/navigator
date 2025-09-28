@@ -6,6 +6,7 @@
 
 #include "drape/color.hpp"
 #include "drape/drape_diagnostics.hpp"
+#include "drape/drape_global.hpp"
 #include "drape/pointers.hpp"
 
 #include "indexer/drawing_rule_def.hpp"
@@ -84,7 +85,7 @@ class ApplyAreaFeature : public ApplyPointFeature
 public:
   ApplyAreaFeature(TileKey const & tileKey, TInsertShapeFn const & insertShape, FeatureType & f,
                    double currentScaleGtoP, bool isBuilding, float minPosZ, float posZ,
-                   CaptionDescription const & captions);
+                   CaptionDescription const & captions, dp::BackgroundMode backgroundMode);
 
   void operator()(m2::PointD const & p1, m2::PointD const & p2, m2::PointD const & p3);
   bool HasGeometry() const { return !m_triangles.empty(); }
@@ -137,6 +138,7 @@ private:
   float const m_minPosZ;
   bool const m_isBuilding;
   double const m_currentScaleGtoP;
+  dp::BackgroundMode const m_backgroundMode;
 };
 
 class ApplyLineFeatureGeometry : public BaseApplyFeature
