@@ -14,6 +14,7 @@ set(SRC
   kmz_unarchive_test.cpp
   mwm_url_tests.cpp
   power_manager_tests.cpp
+  raster_tile_provider_tests.cpp
   search_api_tests.cpp
   elevation_info_tests.cpp
   track_statistics_tests.cpp
