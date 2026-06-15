@@ -85,7 +85,7 @@ class ApplyAreaFeature : public ApplyPointFeature
 public:
   ApplyAreaFeature(TileKey const & tileKey, TInsertShapeFn const & insertShape, FeatureType & f,
                    double currentScaleGtoP, bool isBuilding, float minPosZ, float posZ,
-                   CaptionDescription const & captions, dp::BackgroundMode backgroundMode);
+                   CaptionDescription const & captions, float areaOpacity);
 
   void operator()(m2::PointD const & p1, m2::PointD const & p2, m2::PointD const & p3);
   bool HasGeometry() const { return !m_triangles.empty(); }
@@ -138,7 +138,9 @@ private:
   float const m_minPosZ;
   bool const m_isBuilding;
   double const m_currentScaleGtoP;
-  dp::BackgroundMode const m_backgroundMode;
+  // Multiplier applied to area-fill alpha. 1.0 means opaque (normal map); in Satellite mode it is the
+  // user-configured "area objects" opacity (0 -> fully hidden, geometry skipped before reaching here).
+  float const m_areaOpacity;
 };
 
 class ApplyLineFeatureGeometry : public BaseApplyFeature
