@@ -260,6 +260,9 @@ protected:
 
   void InitTransliteration();
 
+  // Builds m_rasterTileProvider for the given XYZ source and the "bg_tiles" disk cache.
+  void CreateBackgroundTilesProvider(std::string const & url, uint32_t cacheSizeMB);
+
 public:
   explicit Framework(FrameworkParams const & params = {}, bool loadMaps = true);
   virtual ~Framework() override;
@@ -864,6 +867,17 @@ public:
   void RefreshMapLanguage();
   localisation::AlternativeMapLanguageHandling GetAlternativeMapLanguageHandling();
   void SetAlternativeMapLanguageHandling(localisation::AlternativeMapLanguageHandling const alternativeMapLanguageHandling = localisation::AlternativeMapLanguageHandling::LocalOnly);
+
+  // Custom raster background tiles (user-provided XYZ {z}/{x}/{y} source). SetBackgroundTiles is the
+  // single apply entry point for the settings UI (call it when the tiles settings are committed):
+  // it persists all values (kept even while disabled) and applies them. cacheSizeMB is clamped to
+  // [1, 1000]; areaOpacityPct (0..100) is the opacity of vector area fills drawn over the imagery
+  // (0 hides them). The layer renders only when enabled AND a non-empty URL is set.
+  void SetBackgroundTiles(bool enabled, std::string url, uint32_t cacheSizeMB, uint32_t areaOpacityPct);
+  void GetBackgroundTilesSource(std::string & url, uint32_t & cacheSizeMB) const;
+  bool IsBackgroundTilesEnabled() const;
+  uint32_t GetBackgroundTilesAreaOpacity() const;
+
 
   void SetFontScaleFactor(double scaleFactor);
   double LoadFontScaleFactor();
