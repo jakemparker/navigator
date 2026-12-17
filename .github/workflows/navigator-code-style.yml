@@ -1,0 +1,90 @@
+name: Navigator code style
+
+# Checks with clang-format (CoMaps' .clang-format rules) that the lines a pull request
+# changes are formatted, and suggests the fixes as review comments. Only changed lines are
+# checked: upstream CoMaps itself isn't fully formatted, so the whole-tree check in
+# tools/unix/clang-format.sh would fail every PR on files it never touched. The inherited
+# code-style-check.yaml targets a "master" branch that this repository doesn't have, so it
+# never runs; it is left unchanged to keep upstream merges clean.
+
+on:
+  pull_request:
+    paths: # Keep in sync with tools/unix/clang-format.sh
+      - .github/workflows/navigator-code-style.yml
+      - 'android/app/src/**.java'
+      - 'android/sdk/src/**.java'
+      - 'android/sdk/src/main/cpp/**.[ch]pp'
+      - 'dev_sandbox/**.[ch]pp'
+      - 'generator/**.[ch]pp'
+      - 'libs/**.[ch]pp'
+      - 'libs/**.[hm]'
+      - '!libs/indexer/drules_struct.pb.h'
+      - 'libs/**.mm'
+      - 'qt/**.[ch]pp'
+      - 'qt/**.h'
+      - 'tools/**.[ch]pp'
+      - .clang-format
+      - .clang-format-ignore
+  workflow_dispatch: # the upstream sync starts it on its branches
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  clang-format:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write # suggestion comments
+    steps:
+      - name: Install clang-format 20
+        run: |
+          sudo apt-get purge -y clang-format-18 || true
+          wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc >/dev/null
+          echo 'deb http://apt.llvm.org/noble/ llvm-toolchain-noble-20 main' | sudo tee /etc/apt/sources.list.d/llvm-toolchain-noble-20.list
+          sudo apt-get update
+          sudo apt-get install -y clang-format-20
+          sudo update-alternatives --force --install /usr/bin/clang-format clang-format /usr/bin/clang-format-20 10
+          sudo update-alternatives --force --install /usr/bin/git-clang-format git-clang-format /usr/bin/git-clang-format-20 10
+          clang-format --version
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # Same folders and file types as tools/unix/clang-format.sh, minus its ignore list.
+      - name: Check formatting of changed lines
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [ -n "$PR_BASE" ]; then
+            BASE=$(git merge-base "$PR_BASE" HEAD)
+          else
+            BASE=$(git merge-base origin/main HEAD)
+          fi
+          echo "Checking lines changed since ${BASE:0:9}"
+          git clang-format --binary clang-format --extensions cpp,hpp,h,m,mm,java "$BASE" -- \
+            android/app/src android/sdk/src dev_sandbox generator libs qt tools \
+            ':!android/sdk/src/main/cpp/app/organicmaps/sdk/opengl/gl3stub.h' \
+            ':!libs/indexer/drules_struct.pb.cc' ':!libs/indexer/drules_struct.pb.h' \
+            ':!tools/osmctools'
+          if ! git diff --exit-code; then
+            echo "::error::Some changed lines aren't clang-formatted. Apply the diff above (or run git clang-format against main)."
+            exit 1
+          fi
+
+      # Pull requests from forks get a read-only token, so the comments can't be posted there;
+      # the failed check and its log still show what to fix.
+      - name: Suggest clang-format fixes
+        if: failure() && github.event.pull_request.head.repo.full_name == github.repository
+        uses: reviewdog/action-suggester@fd22a83b1ebc13fd8aee5d57b06793fce6f20fb9 # v1.27.1
+        with:
+          tool_name: clang-format
+          fail_level: error

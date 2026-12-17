@@ -1,0 +1,189 @@
+name: Navigator iOS
+
+# Builds the iOS app and runs its unit tests on every pull request and on pushes to main.
+# Replaces the inherited CoMaps "iOS Check" workflow (ios-check.yaml), which only runs on
+# pushes to main and hard-codes an Xcode version and simulator name. That file is kept
+# unchanged so upstream merges stay clean; disable its workflow in the repo's Actions
+# settings (gh workflow disable ios-check.yaml) or main pushes build iOS twice.
+#
+# macOS minutes are free for public repositories. A cold build compiles the whole C++ map
+# engine (about an hour); the DerivedData cache makes later runs much faster.
+
+on:
+  pull_request:
+    paths-ignore: &ignored
+      - '**/*.md'
+      - .gitignore
+      - .forgejo/**
+      - CONTRIBUTORS
+      - LICENSE
+      - NOTICE
+      - android/**
+      - docs/**
+      - generator/**
+      - iphone/metadata/**
+      - packaging/**
+      - qt*/**
+      - libs/platform/*_android*
+      - libs/platform/*_linux*
+      - libs/platform/*_win*
+      - libs/platform/*qt*
+      - libs/pyhelpers/**
+  push:
+    branches: [main]
+    paths-ignore: *ignored
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    name: iOS ${{ matrix.buildType }}
+    # GitHub's Xcode 27 image (standard size, not xlarge): it has Xcode 27.3, which can run the
+    # iOS 27.3 simulator the tests target. macos-latest is the macos-26 image with Xcode 26.6
+    # only, which can't. The Xcode step below picks the newest stable Xcode on the image.
+    runs-on: xcode-27
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        buildType: [Debug, Release]
+    concurrency:
+      group: ${{ github.workflow }}-${{ matrix.buildType }}-${{ github.event.pull_request.number || github.ref }}
+      # A newer commit on a PR replaces its old run; builds of main always finish.
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    env:
+      LANG: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
+      RESULTS: Navigator-Test-Results
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Newest installed stable Xcode (betas and release candidates skipped), not a hard-coded
+      # one, so a runner image update doesn't break the build. Xcode 26+ ships without the
+      # Metal shader compiler; download it.
+      - name: Select Xcode and install the Metal toolchain
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|_rc|release.?candidate' | sort -V | tail -1)
+          echo "Using $XCODE"
+          echo "DEVELOPER_DIR=$XCODE/Contents/Developer" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR="$XCODE/Contents/Developer"
+          xcodebuild -version
+          xcodebuild -downloadComponent MetalToolchain
+          xcodebuild -downloadPlatform iOS || echo "iOS platform already installed"
+
+      - name: Install build dependencies
+        run: |
+          brew install qt optipng
+          pip3 install "protobuf<3.21" --break-system-packages
+
+      # CoMaps lists kothic, protobuf and just_gtfs with relative URLs (../kothic.git), which on
+      # GitHub point at repositories this fork doesn't have; fetch them from CoMaps on Codeberg.
+      - name: Check out submodules
+        run: |
+          for repo in kothic protobuf just_gtfs; do
+            git config --global url."https://codeberg.org/comaps/$repo.git".insteadOf "https://github.com/${{ github.repository_owner }}/$repo.git"
+          done
+          git submodule update --depth 1 --init --recursive --jobs=$(($(sysctl -n hw.logicalcpu) * 20))
+
+      - name: Configure repository
+        run: ./configure.sh
+
+      - name: Cache DerivedData
+        uses: irgaly/xcode-cache@4141f139f00e335c6e1031fb93e667181f86146f # v1.9.2
+        with:
+          key: xcode-deriveddata-${{ matrix.buildType }}-${{ github.sha }}
+          restore-keys: xcode-deriveddata-${{ matrix.buildType }}-
+          # Only main saves a cache (several GB each); PRs reuse main's, so they don't push
+          # it out of the repository's 10 GB cache allowance.
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      # Test on the owner's own phone: an iPhone 17 on iOS 27.3. If the runner's Xcode can
+      # run iOS 27.3 but the runtime isn't installed, download it; if the device is missing,
+      # create it. When the exact pair isn't possible, fall back to an iPhone 17 (or any
+      # iPhone) on the newest iOS the SDK supports, and warn on the run.
+      - name: Pick the test simulator (iPhone 17, iOS 27.3)
+        if: matrix.buildType == 'Debug'
+        env:
+          WANT_DEVICE: iPhone 17
+          WANT_OS: '27.3'
+        run: |
+          SDK=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          echo "iOS Simulator SDK: $SDK"
+          WANT_RT="com.apple.CoreSimulator.SimRuntime.iOS-${WANT_OS//./-}"
+          if ! xcrun simctl list runtimes | grep -q "$WANT_RT\b" && \
+             [ "$(printf '%s\n%s\n' "$WANT_OS" "$SDK" | sort -V | head -1)" = "$WANT_OS" ]; then
+            echo "Downloading the iOS $WANT_OS simulator runtime"
+            xcodebuild -downloadPlatform iOS -buildVersion "$WANT_OS" ||
+              echo "::warning::Could not download the iOS $WANT_OS simulator runtime."
+          fi
+          PICK=$(xcrun simctl list -j | SDK="$SDK" python3 -c '
+          import json, os, re, sys
+          def ver(s):
+              return tuple(int(n) for n in (re.findall(r"\d+", s) + ["0"])[:2])
+          sdk, want_os, want_dev = ver(os.environ["SDK"]), ver(os.environ["WANT_OS"]), os.environ["WANT_DEVICE"]
+          j = json.load(sys.stdin)
+          devtype = next((t["identifier"] for t in j["devicetypes"] if t["name"] == want_dev), "")
+          runtimes = sorted(((ver(r["version"]), r["identifier"]) for r in j["runtimes"]
+                             if r.get("platform") == "iOS" and r.get("isAvailable") and ver(r["version"]) <= sdk), reverse=True)
+          devs = {rt: [x for x in j["devices"].get(rt, []) if x.get("isAvailable")] for _, rt in runtimes}
+          def find(rt, name=None):
+              return next((x["udid"] for x in devs[rt] if (x["name"] == name if name else x["name"].startswith("iPhone"))), "")
+          exact = next((rt for v, rt in runtimes if v == want_os), "")
+          if exact and (find(exact, want_dev) or devtype):
+              u = find(exact, want_dev) or "create"
+              print(f"exact {u} {exact} {devtype}")
+          elif runtimes and find(runtimes[0][1], want_dev):
+              print(f"near {find(runtimes[0][1], want_dev)} {runtimes[0][1]} -")
+          elif runtimes and find(runtimes[0][1]):
+              print(f"any {find(runtimes[0][1])} {runtimes[0][1]} -")
+          else:
+              sys.exit("No iPhone simulator for an iOS runtime up to the SDK version")')
+          read -r KIND ID RT DT <<< "$PICK"
+          if [ "$ID" = "create" ]; then
+            echo "Creating a $WANT_DEVICE simulator on $RT"
+            ID=$(xcrun simctl create "$WANT_DEVICE" "$DT" "$RT")
+          fi
+          if [ "$KIND" != "exact" ]; then
+            echo "::warning::Not tested on $WANT_DEVICE / iOS $WANT_OS (runner SDK $SDK). Used $(xcrun simctl list devices | grep "$ID" | sed -E 's/^ *//; s/ *\(.*//') on $RT instead."
+          fi
+          echo "Simulator: $ID ($RT)"
+          echo "SIM_ID=$ID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$ID" || true
+          xcrun simctl bootstatus "$ID" -b
+
+      - name: Build and run unit tests (Debug)
+        if: matrix.buildType == 'Debug'
+        run: |
+          xcodebuild test \
+            -workspace xcode/CoMaps.xcworkspace \
+            -scheme CoMaps \
+            -configuration Debug \
+            -destination "id=$SIM_ID" \
+            -resultBundlePath "$RESULTS.xcresult" \
+            -quiet \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Upload test results on failure
+        if: matrix.buildType == 'Debug' && failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.RESULTS }}-${{ github.run_number }}.xcresult
+          path: ${{ env.RESULTS }}.xcresult
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Build for device (Release)
+        if: matrix.buildType == 'Release'
+        run: |
+          xcodebuild build \
+            -workspace xcode/CoMaps.xcworkspace \
+            -scheme CoMaps \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -quiet \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
