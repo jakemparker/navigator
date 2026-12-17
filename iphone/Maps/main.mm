@@ -8,7 +8,8 @@ int main(int argc, char * argv[])
   [MWMSettings initializeLogging];
 
   NSBundle * mainBundle = [NSBundle mainBundle];
-  NSString * appName = [mainBundle objectForInfoDictionaryKey:@"CFBundleName"];
+  NSString * appName = [mainBundle objectForInfoDictionaryKey:@"CFBundleDisplayName"]
+                           ?: [mainBundle objectForInfoDictionaryKey:@"CFBundleName"];
   NSString * bundleId = mainBundle.bundleIdentifier;
   auto & p = GetPlatform();
   LOG(LINFO, (appName.UTF8String, bundleId.UTF8String, p.Version(), "started, detected CPU cores:", p.CpuCores()));

@@ -133,7 +133,7 @@
 /* Used for bookmark editing */
 "done" = "Klaar";
 /* Prints version number in About dialog */
-"version" = "CoMaps versie: %@";
+"version" = "Navigator versie: %@";
 "version %@ (%@)" = "Versie %@ (%@)";
 "version: %@ (%@)\nmap data: %@" = "Versie: %@ (%@)\nKaartgegevens: %@";
 /* Title for tracks category in bookmarks manager */
@@ -411,7 +411,7 @@
 /* OpenStreetMap Profile */
 "osm_profile" = "OpenStreetMap-profiel";
 "osm_profile_promt" = "Maak een OpenStreetMap-account aan of log in om je kaartbewerkingen wereldwijd te publiceren.";
-"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) is een gemeenschapsproject voor het maken van een vrije en open kaart. Het is de belangrijkste bron van kaartgegevens voor CoMaps en werkt op een vergelijkbare manier als Wikipedia. Je kunt plaatsen toevoegen of bewerken, waarna deze beschikbaar komen voor miljoenen gebruikers wereldwijd.\nSluit je aan bij de gemeenschap en help mee de kaart voor iedereen te verbeteren!";
+"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) is een gemeenschapsproject voor het maken van een vrije en open kaart. Het is de belangrijkste bron van kaartgegevens voor Navigator en werkt op een vergelijkbare manier als Wikipedia. Je kunt plaatsen toevoegen of bewerken, waarna deze beschikbaar komen voor miljoenen gebruikers wereldwijd.\nSluit je aan bij de gemeenschap en help mee de kaart voor iedereen te verbeteren!";
 "osm_profile_login" = "Inloggen bij OpenStreetMap";
 "osm_profile_reauthorize_promt" = "Het OpenStreetMap-account is losgekoppeld van deze app";
 "osm_profile_reauthorize" = "Opnieuw verbinden met OpenStreetMap";
@@ -484,13 +484,13 @@
 /* Title for OSM note section in the editor */
 "editor_other_info" = "Opmerking voor OpenStreetMap-vrijwilligers (optioneel)";
 "editor_detailed_description_hint" = "Gedetailleerde reactie";
-"editor_detailed_description" = "Je voorgestelde wijzigingen worden naar de OpenStreetMap-gemeenschap gestuurd. Beschrijf details die niet in CoMaps kunnen worden bewerkt.";
+"editor_detailed_description" = "Je voorgestelde wijzigingen worden naar de OpenStreetMap-gemeenschap gestuurd. Beschrijf details die niet in Navigator kunnen worden bewerkt.";
 "editor_more_about_osm" = "Meer over OpenStreetMap";
 "editor_operator" = "Exploitant";
 /* To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... */
 "operator" = "Exploitant: %@";
 "editor_category_unsuitable_title" = "Geen passende categorie gevonden?";
-"editor_category_unsuitable_text" = "CoMaps kan alleen eenvoudige puntcategorieën toevoegen, dus geen steden, wegen, meren, contouren van gebouwen, enz. Voeg dergelijke categorieën direct toe aan <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Lees onze <a href=\"https://www.comaps.app/support/advanced-map-editing/\">handleiding</a> voor gedetailleerde stapsgewijze instructies.";
+"editor_category_unsuitable_text" = "Navigator kan alleen eenvoudige puntcategorieën toevoegen, dus geen steden, wegen, meren, contouren van gebouwen, enz. Voeg dergelijke categorieën direct toe aan <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Lees onze <a href=\"https://www.comaps.app/support/advanced-map-editing/\">handleiding</a> voor gedetailleerde stapsgewijze instructies.";
 "downloader_no_downloaded_maps_title" = "Je hebt geen kaarten gedownload";
 "downloader_no_downloaded_maps_message" = "Download kaarten om offline te zoeken en navigeren.";
 "current_location_unknown_error_title" = "Huidige locatie is onbekend.";
@@ -504,7 +504,7 @@
 "location_services_disabled_on_device_2" = "2. Selecteer Privacy en beveiliging";
 "location_services_disabled_on_device_3" = "3. Selecteer Locatievoorzieningen";
 "location_services_disabled_on_device_4" = "4. Locatiediensten inschakelen";
-"location_services_disabled_on_device_additional_message" = "Of blijf CoMaps gebruiken zonder locatie";
+"location_services_disabled_on_device_additional_message" = "Of blijf Navigator gebruiken zonder locatie";
 /* abbreviation for meters */
 "m" = "m";
 /* abbreviation for kilometers */
@@ -552,7 +552,7 @@
 "off_recent_track_background_button" = "Uitschakelen";
 /* For sharing via SMS and so on */
 "sharing_call_action_look" = "Bekijk";
-"recent_track_background_dialog_message" = "CoMaps gebruikt je locatie op de achtergrond om je recent afgelegde route vast te leggen.";
+"recent_track_background_dialog_message" = "Navigator gebruikt je locatie op de achtergrond om je recent afgelegde route vast te leggen.";
 "general_settings" = "Algemene instellingen";
 /* For the first routing */
 "accept" = "Accepteren";
@@ -781,9 +781,9 @@
 /* App tip #09 */
 "app_tip_09" = "Ons belangrijkste doel is om snelle, privacygerichte, gebruiksvriendelijke kaarten te maken waar jij van houdt.";
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
-"car_used_on_the_phone_screen" = "Je gebruikt CoMaps nu op het telefoonscherm";
+"car_used_on_the_phone_screen" = "Je gebruikt Navigator nu op het telefoonscherm";
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
-"car_used_on_the_car_screen" = "Je gebruikt CoMaps nu op het autoscherm";
+"car_used_on_the_car_screen" = "Je gebruikt Navigator nu op het autoscherm";
 /* Displayed on the phone screen. Button to display maps on the phone screen instead of a car */
 "car_continue_on_the_phone" = "Ga verder op de telefoon";
 /* Displayed on the Android Auto or CarPlay screen. Button to display maps on the car screen instead of a phone. Must be no more than 18 symbols! */
@@ -902,7 +902,7 @@
 "custom_map_server_error_scheme" = "De URL moet beginnen met http:// of https://";
 "stars_4" = "4-sterren";
 "stars_2" = "2-sterren";
-"custom_map_server_map_series" = "Deze CoMaps-versie gebruikt kaartserie %@.";
+"custom_map_server_map_series" = "Deze Navigator-versie gebruikt kaartserie %@.";
 "not_set" = "Niet ingesteld";
 "custom_map_server" = "Aangepaste kaartserver";
 "stars_3" = "3-sterren";
