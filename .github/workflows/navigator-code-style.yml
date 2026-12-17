@@ -36,6 +36,11 @@ concurrency:
 
 jobs:
   clang-format:
+    # Not on the weekly upstream sync PRs (sync/upstream-* branches in this repository): that
+    # code is CoMaps', which doesn't run this formatter, so the check would flag their lines,
+    # not Navigator's. A fork's branch with that name is still checked, and hand-resolved sync
+    # conflicts go on sync/resolve-* branches (see sync-upstream.yml), which are checked too.
+    if: ${{ !(startsWith(github.head_ref || github.ref_name, 'sync/upstream-') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -70,14 +75,23 @@ jobs:
             BASE=$(git merge-base origin/main HEAD)
           fi
           echo "Checking lines changed since ${BASE:0:9}"
+          # git clang-format exits non-zero when it reformats anything, so judge by the diff
+          # it leaves; a non-zero exit with no diff means the tool itself failed.
+          set +e
           git clang-format --binary clang-format --extensions cpp,hpp,h,m,mm,java "$BASE" -- \
             android/app/src android/sdk/src dev_sandbox generator libs qt tools \
             ':!android/sdk/src/main/cpp/app/organicmaps/sdk/opengl/gl3stub.h' \
             ':!libs/indexer/drules_struct.pb.cc' ':!libs/indexer/drules_struct.pb.h' \
             ':!tools/osmctools'
+          rc=$?
+          set -e
           if ! git diff --exit-code; then
             echo "::error::Some changed lines aren't clang-formatted. Apply the diff above (or run git clang-format against main)."
             exit 1
+          fi
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::git clang-format failed (exit $rc) without reformatting anything; see the log above."
+            exit "$rc"
           fi
 
       # Pull requests from forks get a read-only token, so the comments can't be posted there;
