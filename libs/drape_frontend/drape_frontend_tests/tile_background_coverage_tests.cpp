@@ -38,8 +38,8 @@ public:
   {
     double const side = df::GetScreenScale(drawZoom) * 1024;
     double const minY = south ? mercator::Bounds::kMinY : mercator::Bounds::kMaxY - side;
-    // A viewport in a wrapped world copy must keep its original X coordinates.
-    double constexpr minX = mercator::Bounds::kMaxX + mercator::Bounds::kRangeX;
+    // Navigator (CoMaps) has no antimeridian world wrapping, so test inside the primary world copy.
+    double constexpr minX = mercator::Bounds::kMinX;
     ScreenBase screen;
     screen.OnSize(0, 0, 1024, 1024);
     screen.SetFromRect(m2::AnyRectD(m2::RectD(minX, minY, minX + side, minY + side)));

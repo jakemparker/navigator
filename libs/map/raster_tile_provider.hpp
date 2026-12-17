@@ -8,8 +8,11 @@
 
 #include "geometry/rect2d.hpp"
 
+#include "base/thread_pool_delayed.hpp"
+
 #include <functional>
 #include <list>
+#include <memory>
 #include <mutex>
 #include <string>
 #include <unordered_map>
@@ -144,4 +147,8 @@ private:
   std::unordered_map<std::string, CacheEntry> m_cacheIndex;
 
   uint64_t m_cacheBytes = 0;
+
+  // Worker threads for the default (synchronous HttpClient) transport. Declared last so it is
+  // destroyed first: its destructor joins the workers before any state their tasks touch goes away.
+  std::unique_ptr<base::DelayedThreadPool> m_downloadPool;
 };

@@ -14,14 +14,20 @@
 
 #include "3party/stb_image/stb_image.h"
 
+#include <boost/regex.hpp>
+
 #include <algorithm>
 #include <atomic>
+#include <memory>
 #include <string_view>
 #include <vector>
 
 namespace
 {
 double constexpr kRequestTimeoutSec = 10.0;
+// Parallel tile downloads. Enough to fill a screen quickly without hammering the tile server.
+size_t constexpr kDownloadThreads = 4;
+int constexpr kCancelledErrorCode = -6;
 
 // XYZ raster PNGs store row 0 = north (image top). The tile-background shader maps the quad's
 // south edge (mercator minY) to texture v = 0, and a sampler's v = 0 returns the first uploaded
@@ -120,6 +126,8 @@ RasterTileProvider::RasterTileProvider(Params params, TReadyFn onReady, TDownloa
   , m_downloadFn(std::move(downloadFn))
 {
   CHECK(m_onReady != nullptr, ());
+  if (!m_downloadFn)
+    m_downloadPool = std::make_unique<base::DelayedThreadPool>(kDownloadThreads);
 
   m_cacheDir = GetPlatform().WritableDir() + m_params.m_cacheSubdir + "/";
   if (!Platform::MkDirRecursively(m_cacheDir))
@@ -192,12 +200,11 @@ bool RasterTileProvider::RequestTile(df::TileKey const & tileKey, dp::Background
   if (!src.IsValid())
     return false;
 
-  // Skip tiles that don't intersect the configured coverage box. Use the wrapped rect: extended
-  // world copies past the antimeridian have lon outside [-180, 180] and would fail the box test
-  // otherwise, although ToSourceTile maps them onto valid source tiles.
+  // Skip tiles that don't intersect the configured coverage box. (Navigator/CoMaps has no antimeridian
+  // world copies, so the tile's own rect is already in [-180, 180].)
   // Unclipped: background tiles use the real zoom (vector data clamps at GetUpperScale(), which would
   // misplace the lat/lon box test above that zoom).
-  m2::RectD const ll = mercator::ToLatLon(tileKey.GetWrappedDataRect(false /* clipByDataMaxZoom */));
+  m2::RectD const ll = mercator::ToLatLon(tileKey.GetGlobalRect(false /* clipByDataMaxZoom */));
   if (ll.maxX() < m_params.m_minLon || ll.minX() > m_params.m_maxLon || ll.maxY() < m_params.m_minLat ||
       ll.minY() > m_params.m_maxLat)
     return false;
@@ -305,11 +312,30 @@ void RasterTileProvider::StartDownload(df::TileKey const & tileKey, dp::Backgrou
   }
   else
   {
-    platform::HttpClient request(url);
-    request.SetTimeout(kRequestTimeoutSec);
-    request.SetFollowRedirects(true);
-    auto handle = request.RunHttpRequestAsync(std::move(handler));
-    cancelFn = [handle = std::move(handle)]() mutable { handle.Cancel(); };
+    // CoMaps' HttpClient is synchronous, so run it on this provider's own download pool (not the shared
+    // Network thread, which would serialize tiles behind map downloads). A request cancelled before it
+    // starts is skipped; one already in flight runs to completion and its result is dropped by the
+    // handler's DropActive() check.
+    auto cancelled = std::make_shared<std::atomic<bool>>(false);
+    m_downloadPool->Push([url, cancelled, handler = std::move(handler)]()
+    {
+      platform::HttpClient::Result result;
+      if (cancelled->load())
+      {
+        result.m_errorCode = kCancelledErrorCode;
+        handler(std::move(result));
+        return;
+      }
+      platform::HttpClient request(url);
+      request.SetTimeout(kRequestTimeoutSec);
+      request.SetFollowRedirects(true);
+      result.m_success = request.RunHttpRequest();
+      result.m_errorCode = request.ErrorCode();
+      result.m_urlReceived = request.UrlReceived();
+      result.m_serverResponse = request.ServerResponse();
+      handler(std::move(result));
+    });
+    cancelFn = [cancelled = std::move(cancelled)]() { cancelled->store(true); };
   }
   AttachCancel(tileKey, requestId, std::move(cancelFn));
 }
@@ -340,7 +366,7 @@ void RasterTileProvider::InitDiskCache()
 
   // GetFilesByRegExp returns base names, which are exactly the cache index keys.
   Platform::FilesList names;
-  Platform::GetFilesByRegExp(m_cacheDir, ".*\\.tile$", names);
+  Platform::GetFilesByRegExp(m_cacheDir, boost::regex(".*\\.tile$"), names);
 
   std::vector<ScannedFile> files;
   files.reserve(names.size());
