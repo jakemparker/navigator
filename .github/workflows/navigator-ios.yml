@@ -99,29 +99,56 @@ jobs:
           # it out of the repository's 10 GB cache allowance.
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
-      # Newest iOS runtime the selected Xcode's SDK can target, and an iPhone on it.
-      - name: Pick an iPhone simulator
+      # Test on the owner's own phone: an iPhone 17 on iOS 27.3. If the runner's Xcode can
+      # run iOS 27.3 but the runtime isn't installed, download it; if the device is missing,
+      # create it. When the exact pair isn't possible, fall back to an iPhone 17 (or any
+      # iPhone) on the newest iOS the SDK supports, and warn on the run.
+      - name: Pick the test simulator (iPhone 17, iOS 27.3)
         if: matrix.buildType == 'Debug'
+        env:
+          WANT_DEVICE: iPhone 17
+          WANT_OS: '27.3'
         run: |
           SDK=$(xcrun --sdk iphonesimulator --show-sdk-version)
           echo "iOS Simulator SDK: $SDK"
-          ID=$(xcrun simctl list devices available -j | SDK="$SDK" python3 -c '
+          WANT_RT="com.apple.CoreSimulator.SimRuntime.iOS-${WANT_OS//./-}"
+          if ! xcrun simctl list runtimes | grep -q "$WANT_RT\b" && \
+             [ "$(printf '%s\n%s\n' "$WANT_OS" "$SDK" | sort -V | head -1)" = "$WANT_OS" ]; then
+            echo "Downloading the iOS $WANT_OS simulator runtime"
+            xcodebuild -downloadPlatform iOS -buildVersion "$WANT_OS" ||
+              echo "::warning::Could not download the iOS $WANT_OS simulator runtime."
+          fi
+          PICK=$(xcrun simctl list -j | SDK="$SDK" python3 -c '
           import json, os, re, sys
           def ver(s):
               return tuple(int(n) for n in (re.findall(r"\d+", s) + ["0"])[:2])
-          sdk = ver(os.environ["SDK"])
-          d = json.load(sys.stdin)["devices"]
-          runtimes = []
-          for r in d:
-              m = re.search(r"\.iOS-(\d+)-(\d+)", r)
-              if m and (int(m[1]), int(m[2])) <= sdk:
-                  runtimes.append(((int(m[1]), int(m[2])), r))
-          runtimes.sort(reverse=True)
-          ids = [x["udid"] for _, r in runtimes for x in d[r] if x["name"].startswith("iPhone")]
-          if not ids:
-              sys.exit("No iPhone simulator for an iOS runtime up to the SDK version")
-          print(ids[0])')
-          echo "Simulator: $ID"
+          sdk, want_os, want_dev = ver(os.environ["SDK"]), ver(os.environ["WANT_OS"]), os.environ["WANT_DEVICE"]
+          j = json.load(sys.stdin)
+          devtype = next((t["identifier"] for t in j["devicetypes"] if t["name"] == want_dev), "")
+          runtimes = sorted(((ver(r["version"]), r["identifier"]) for r in j["runtimes"]
+                             if r.get("platform") == "iOS" and r.get("isAvailable") and ver(r["version"]) <= sdk), reverse=True)
+          devs = {rt: [x for x in j["devices"].get(rt, []) if x.get("isAvailable")] for _, rt in runtimes}
+          def find(rt, name=None):
+              return next((x["udid"] for x in devs[rt] if (x["name"] == name if name else x["name"].startswith("iPhone"))), "")
+          exact = next((rt for v, rt in runtimes if v == want_os), "")
+          if exact and (find(exact, want_dev) or devtype):
+              u = find(exact, want_dev) or "create"
+              print(f"exact {u} {exact} {devtype}")
+          elif runtimes and find(runtimes[0][1], want_dev):
+              print(f"near {find(runtimes[0][1], want_dev)} {runtimes[0][1]} -")
+          elif runtimes and find(runtimes[0][1]):
+              print(f"any {find(runtimes[0][1])} {runtimes[0][1]} -")
+          else:
+              sys.exit("No iPhone simulator for an iOS runtime up to the SDK version")')
+          read -r KIND ID RT DT <<< "$PICK"
+          if [ "$ID" = "create" ]; then
+            echo "Creating a $WANT_DEVICE simulator on $RT"
+            ID=$(xcrun simctl create "$WANT_DEVICE" "$DT" "$RT")
+          fi
+          if [ "$KIND" != "exact" ]; then
+            echo "::warning::Not tested on $WANT_DEVICE / iOS $WANT_OS (runner SDK $SDK). Used $(xcrun simctl list devices | grep "$ID" | sed -E 's/^ *//; s/ *\(.*//') on $RT instead."
+          fi
+          echo "Simulator: $ID ($RT)"
           echo "SIM_ID=$ID" >> "$GITHUB_ENV"
           xcrun simctl boot "$ID" || true
           xcrun simctl bootstatus "$ID" -b
