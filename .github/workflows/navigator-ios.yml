@@ -2,9 +2,9 @@ name: Navigator iOS
 
 # Builds the iOS app and runs its unit tests on every pull request and on pushes to main.
 # Replaces the inherited CoMaps "iOS Check" workflow (ios-check.yaml), which only runs on
-# pushes to main and hard-codes an Xcode version and simulator name; that file is kept
-# unchanged so upstream merges stay clean, and its workflow is disabled in the repo's
-# Actions settings.
+# pushes to main and hard-codes an Xcode version and simulator name. That file is kept
+# unchanged so upstream merges stay clean; disable its workflow in the repo's Actions
+# settings (gh workflow disable ios-check.yaml) or main pushes build iOS twice.
 #
 # macOS minutes are free for public repositories. A cold build compiles the whole C++ map
 # engine (about an hour); the DerivedData cache makes later runs much faster.
@@ -48,7 +48,8 @@ jobs:
         buildType: [Debug, Release]
     concurrency:
       group: ${{ github.workflow }}-${{ matrix.buildType }}-${{ github.event.pull_request.number || github.ref }}
-      cancel-in-progress: true
+      # A newer commit on a PR replaces its old run; builds of main always finish.
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     env:
       LANG: en_US.UTF-8
       LC_ALL: en_US.UTF-8
@@ -57,11 +58,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Newest installed Xcode, not a hard-coded one, so a runner image update doesn't break
-      # the build. Xcode 26+ ships without the Metal shader compiler; download it.
+      # Newest installed stable Xcode (betas and release candidates skipped), not a hard-coded
+      # one, so a runner image update doesn't break the build. Xcode 26+ ships without the
+      # Metal shader compiler; download it.
       - name: Select Xcode and install the Metal toolchain
         run: |
-          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|_rc|release.?candidate' | sort -V | tail -1)
           echo "Using $XCODE"
           echo "DEVELOPER_DIR=$XCODE/Contents/Developer" >> "$GITHUB_ENV"
           export DEVELOPER_DIR="$XCODE/Contents/Developer"
@@ -85,15 +87,32 @@ jobs:
         with:
           key: xcode-deriveddata-${{ matrix.buildType }}-${{ github.sha }}
           restore-keys: xcode-deriveddata-${{ matrix.buildType }}-
+          # Only main saves a cache (several GB each); PRs reuse main's, so they don't push
+          # it out of the repository's 10 GB cache allowance.
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
+      # Newest iOS runtime the selected Xcode's SDK can target, and an iPhone on it.
       - name: Pick an iPhone simulator
         if: matrix.buildType == 'Debug'
         run: |
-          ID=$(xcrun simctl list devices available -j | python3 -c '
-          import json, sys
+          SDK=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          echo "iOS Simulator SDK: $SDK"
+          ID=$(xcrun simctl list devices available -j | SDK="$SDK" python3 -c '
+          import json, os, re, sys
+          def ver(s):
+              return tuple(int(n) for n in (re.findall(r"\d+", s) + ["0"])[:2])
+          sdk = ver(os.environ["SDK"])
           d = json.load(sys.stdin)["devices"]
-          runtimes = sorted((r for r in d if "iOS" in r), key=lambda r: [int(x) for x in r.rsplit("iOS-", 1)[-1].split("-")], reverse=True)
-          print(next(x["udid"] for r in runtimes for x in d[r] if x["name"].startswith("iPhone")))')
+          runtimes = []
+          for r in d:
+              m = re.search(r"\.iOS-(\d+)-(\d+)", r)
+              if m and (int(m[1]), int(m[2])) <= sdk:
+                  runtimes.append(((int(m[1]), int(m[2])), r))
+          runtimes.sort(reverse=True)
+          ids = [x["udid"] for _, r in runtimes for x in d[r] if x["name"].startswith("iPhone")]
+          if not ids:
+              sys.exit("No iPhone simulator for an iOS runtime up to the SDK version")
+          print(ids[0])')
           echo "Simulator: $ID"
           echo "SIM_ID=$ID" >> "$GITHUB_ENV"
           xcrun simctl boot "$ID" || true

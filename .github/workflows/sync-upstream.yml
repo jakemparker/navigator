@@ -7,7 +7,8 @@ name: Sync upstream CoMaps
 # Token: set a repository secret SYNC_TOKEN (fine-grained PAT on this repo with Contents,
 # Pull requests, Issues and Workflows: read/write). Without it the job falls back to
 # GITHUB_TOKEN, which GitHub refuses to let push upstream changes to .github/workflows
-# files and whose PRs do not start CI on their own (this job then starts the iOS CI itself).
+# files and whose PRs do not start CI on their own (this job then starts the iOS and code
+# style checks itself).
 
 on:
   schedule:
@@ -58,13 +59,19 @@ jobs:
           fi
 
           BEHIND=$(git rev-list --count HEAD.."$UP_SHA")
-          BRANCH="sync/upstream-$(date -u +%Y-%m-%d)-${UP_SHA:0:7}"
+          # One branch per upstream commit, so a rerun for the same commit is recognised.
+          BRANCH="sync/upstream-${UP_SHA:0:9}"
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           echo "upsha=$UP_SHA" >> "$GITHUB_OUTPUT"
           echo "behind=$BEHIND" >> "$GITHUB_OUTPUT"
 
           if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
-            echo "Branch $BRANCH already exists; a PR or issue is already open for this upstream commit."
+            echo "Branch $BRANCH already exists: this upstream commit was already synced (open, merged or closed PR)."
+            echo "result=exists" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if gh issue list --state open --search "\"Upstream sync conflict (${UP_SHA:0:9})\" in:title" --json number --jq '.[0].number' 2>/dev/null | grep -q .; then
+            echo "An open issue already reports a conflict for this upstream commit."
             echo "result=exists" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -92,14 +99,25 @@ jobs:
           fi
           CI_NOTE="Check the CI checks on this PR, then merge to keep Navigator current."
           if [ "$USING_PAT" != "true" ]; then
-            CI_NOTE="CI was started separately and is not attached to this PR: check the latest \"Navigator iOS\" run for this branch in the Actions tab, then merge."
+            CI_NOTE="CI was started separately and is not attached to this PR: check the latest \"Navigator iOS\" and \"Navigator code style\" runs for this branch in the Actions tab, then merge."
           fi
           URL=$(gh pr create --base main --head "$BRANCH" \
             --title "Sync upstream CoMaps (${UP:0:9})" \
             --body "Merges ${BEHIND} new upstream commits from codeberg.org/comaps/comaps@${UP} into Navigator. The merge applied cleanly. $CI_NOTE")
           echo "Opened $URL"
+          NEW=${URL##*/}
+
+          # An older sync PR still open is now out of date: this one contains everything it had.
+          gh pr list --state open --base main --json number,headRefName \
+            --jq ".[] | select(.headRefName | startswith(\"sync/upstream-\")) | select(.number != $NEW) | .number" |
+          while read -r OLD; do
+            gh pr close "$OLD" --comment "Superseded by #$NEW, which merges a newer upstream commit." ||
+              echo "::warning::Could not close superseded sync PR #$OLD."
+          done
+
           if [ "$USING_PAT" != "true" ]; then
-            gh workflow run navigator-ios.yml --ref "$BRANCH" || echo "::warning::Could not start CI; run it from the Actions tab."
+            gh workflow run navigator-ios.yml --ref "$BRANCH" || echo "::warning::Could not start iOS CI; run it from the Actions tab."
+            gh workflow run navigator-code-style.yml --ref "$BRANCH" || echo "::warning::Could not start the code style check; run it from the Actions tab."
           fi
 
       - name: Report merge conflict

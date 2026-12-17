@@ -23,12 +23,13 @@ on:
       - 'tools/**.[ch]pp'
       - .clang-format
       - .clang-format-ignore
+  workflow_dispatch: # the upstream sync starts it on its branches
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
