@@ -40,9 +40,10 @@ permissions:
 jobs:
   ios:
     name: iOS ${{ matrix.buildType }}
-    # macos-latest, not macos-26: the macos-26 runners had no free capacity (jobs were never
-    # picked up). The Xcode step below still picks the newest stable Xcode on the image.
-    runs-on: macos-latest
+    # GitHub's Xcode 27 image (standard size, not xlarge): it has Xcode 27.3, which can run the
+    # iOS 27.3 simulator the tests target. macos-latest is the macos-26 image with Xcode 26.6
+    # only, which can't. The Xcode step below picks the newest stable Xcode on the image.
+    runs-on: xcode-27
     timeout-minutes: 150
     strategy:
       fail-fast: false
