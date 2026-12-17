@@ -1,0 +1,65 @@
+name: Navigator code style
+
+# Runs CoMaps' clang-format check (tools/unix/clang-format.sh) on pull requests and suggests
+# the fixes as review comments. The inherited code-style-check.yaml targets a "master"
+# branch that this repository doesn't have, so it never runs; it is left unchanged to keep
+# upstream merges clean.
+
+on:
+  pull_request:
+    paths: # Keep in sync with tools/unix/clang-format.sh
+      - .github/workflows/navigator-code-style.yml
+      - 'android/app/src/**.java'
+      - 'android/sdk/src/**.java'
+      - 'android/sdk/src/main/cpp/**.[ch]pp'
+      - 'dev_sandbox/**.[ch]pp'
+      - 'generator/**.[ch]pp'
+      - 'libs/**.[ch]pp'
+      - 'libs/**.[hm]'
+      - '!libs/indexer/drules_struct.pb.h'
+      - 'libs/**.mm'
+      - 'qt/**.[ch]pp'
+      - 'qt/**.h'
+      - 'tools/**.[ch]pp'
+      - .clang-format
+      - .clang-format-ignore
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  clang-format:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write # suggestion comments
+    steps:
+      - name: Install clang-format 20
+        run: |
+          sudo apt-get purge -y clang-format-18 || true
+          wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc >/dev/null
+          echo 'deb http://apt.llvm.org/noble/ llvm-toolchain-noble-20 main' | sudo tee /etc/apt/sources.list.d/llvm-toolchain-noble-20.list
+          sudo apt-get update
+          sudo apt-get install -y clang-format-20
+          sudo update-alternatives --force --install /usr/bin/clang-format clang-format /usr/bin/clang-format-20 10
+          clang-format --version
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check code style
+        run: tools/unix/clang-format.sh
+
+      # Pull requests from forks get a read-only token, so the comments can't be posted there;
+      # the failed check and its log still show what to fix.
+      - name: Suggest clang-format fixes
+        if: failure() && github.event.pull_request.head.repo.full_name == github.repository
+        uses: reviewdog/action-suggester@fd22a83b1ebc13fd8aee5d57b06793fce6f20fb9 # v1.27.1
+        with:
+          tool_name: clang-format
+          fail_level: error

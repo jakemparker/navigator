@@ -1,0 +1,18 @@
+# https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+# Keeps the commit-pinned GitHub Actions in .github/workflows up to date. The app's own
+# dependencies are git submodules managed by upstream CoMaps and arrive with the weekly
+# upstream sync, so they are not watched here.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "[ci]"
