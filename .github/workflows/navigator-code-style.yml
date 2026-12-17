@@ -1,9 +1,11 @@
 name: Navigator code style
 
-# Runs CoMaps' clang-format check (tools/unix/clang-format.sh) on pull requests and suggests
-# the fixes as review comments. The inherited code-style-check.yaml targets a "master"
-# branch that this repository doesn't have, so it never runs; it is left unchanged to keep
-# upstream merges clean.
+# Checks with clang-format (CoMaps' .clang-format rules) that the lines a pull request
+# changes are formatted, and suggests the fixes as review comments. Only changed lines are
+# checked: upstream CoMaps itself isn't fully formatted, so the whole-tree check in
+# tools/unix/clang-format.sh would fail every PR on files it never touched. The inherited
+# code-style-check.yaml targets a "master" branch that this repository doesn't have, so it
+# never runs; it is left unchanged to keep upstream merges clean.
 
 on:
   pull_request:
@@ -48,13 +50,35 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang-format-20
           sudo update-alternatives --force --install /usr/bin/clang-format clang-format /usr/bin/clang-format-20 10
+          sudo update-alternatives --force --install /usr/bin/git-clang-format git-clang-format /usr/bin/git-clang-format-20 10
           clang-format --version
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
-      - name: Check code style
-        run: tools/unix/clang-format.sh
+      # Same folders and file types as tools/unix/clang-format.sh, minus its ignore list.
+      - name: Check formatting of changed lines
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [ -n "$PR_BASE" ]; then
+            BASE=$(git merge-base "$PR_BASE" HEAD)
+          else
+            BASE=$(git merge-base origin/main HEAD)
+          fi
+          echo "Checking lines changed since ${BASE:0:9}"
+          git clang-format --binary clang-format --extensions cpp,hpp,h,m,mm,java "$BASE" -- \
+            android/app/src android/sdk/src dev_sandbox generator libs qt tools \
+            ':!android/sdk/src/main/cpp/app/organicmaps/sdk/opengl/gl3stub.h' \
+            ':!libs/indexer/drules_struct.pb.cc' ':!libs/indexer/drules_struct.pb.h' \
+            ':!tools/osmctools'
+          if ! git diff --exit-code; then
+            echo "::error::Some changed lines aren't clang-formatted. Apply the diff above (or run git clang-format against main)."
+            exit 1
+          fi
 
       # Pull requests from forks get a read-only token, so the comments can't be posted there;
       # the failed check and its log still show what to fix.
