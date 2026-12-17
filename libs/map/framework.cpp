@@ -447,6 +447,12 @@ Framework::~Framework()
 
   GetBookmarkManager().Teardown();
   m_trafficManager.Teardown();
+  {
+    // Before the drape engine goes: the provider's callbacks post to it. Destroying the provider waits
+    // for callbacks that are running and turns queued ones into no-ops.
+    std::lock_guard lock(m_rasterTileProviderMutex);
+    m_rasterTileProvider.reset();
+  }
   DestroyDrapeEngine();
   m_featuresFetcher.SetOnMapDeregisteredCallback(nullptr);
 }
@@ -1578,11 +1584,16 @@ void Framework::CreateDrapeEngine(ref_ptr<dp::GraphicsContextFactory> contextFac
   settings::TryGet(kBgTilesEnabledKey, bgTilesEnabled);
   bool const bgTilesActive = bgTilesEnabled && !bgTilesUrl.empty();
 
-  if (bgTilesActive && !m_rasterTileProvider)
-    CreateBackgroundTilesProvider(bgTilesUrl, GetBackgroundTilesCacheSize());
+  if (bgTilesActive)
+  {
+    std::lock_guard lock(m_rasterTileProviderMutex);
+    if (!m_rasterTileProvider)
+      CreateBackgroundTilesProviderLocked(bgTilesUrl, GetBackgroundTilesCacheSize());
+  }
 
   auto tileBackgroundReadFn = [this](df::TileKey const & tileKey, dp::BackgroundMode mode) -> bool
   {
+    std::lock_guard lock(m_rasterTileProviderMutex);
     if (m_rasterTileProvider)
       return m_rasterTileProvider->RequestTile(tileKey, mode);
     return false;
@@ -1590,6 +1601,7 @@ void Framework::CreateDrapeEngine(ref_ptr<dp::GraphicsContextFactory> contextFac
 
   auto cancelTileBackgroundReadingFn = [this](df::TileKey const & tileKey, dp::BackgroundMode mode) -> void
   {
+    std::lock_guard lock(m_rasterTileProviderMutex);
     if (m_rasterTileProvider)
       m_rasterTileProvider->CancelTile(tileKey, mode);
   };
@@ -2595,7 +2607,7 @@ void Framework::RefreshMapLanguage()
     m_searchAPI->SetLocale(localisation::GetMapLanguageCode());
 }
 
-void Framework::CreateBackgroundTilesProvider(std::string const & url, uint32_t cacheSizeMB)
+void Framework::CreateBackgroundTilesProviderLocked(std::string const & url, uint32_t cacheSizeMB)
 {
   RasterTileProvider::Params rp;
   rp.m_urlTemplate = url;
@@ -2622,31 +2634,39 @@ void Framework::CreateBackgroundTilesProvider(std::string const & url, uint32_t 
 
 void Framework::SetBackgroundTiles(bool enabled, std::string url, uint32_t cacheSizeMB, uint32_t areaOpacityPct)
 {
-  // Single entry point for the settings UI: persist all values and apply them at once. We only persist
-  // the URL/cache/opacity when enabling — when disabled, keep the previously stored values untouched and
-  // just flip the off-flag. Otherwise editing the URL while the layer is off would persist it and then
-  // resurface as a stale RasterTileProvider on the next enable (enable -> edit -> disable -> close).
+  // Single entry point for the settings UI: persist all values and apply them at once. The URL is only
+  // persisted when enabling — when disabled, keep the previously stored URL and just flip the off-flag.
+  // Otherwise editing the URL while the layer is off would persist it and then resurface as a stale
+  // RasterTileProvider on the next enable (enable -> edit -> disable -> close). Cache size and opacity
+  // are always saved, so the sliders keep what the user picked either way.
+  cacheSizeMB = math::Clamp(cacheSizeMB, kBackgroundTilesMinCacheSizeMB, kBackgroundTilesMaxCacheSizeMB);
+  areaOpacityPct = math::Clamp(areaOpacityPct, kBackgroundTilesMinAreaOpacityPct, kBackgroundTilesMaxAreaOpacityPct);
+  settings::Set(kBgTilesCacheSizeMBKey, cacheSizeMB);
+  settings::Set(kBgTilesAreaOpacityKey, areaOpacityPct);
+  auto const cacheBytes = static_cast<uint64_t>(cacheSizeMB) * 1024 * 1024;
+
   if (!enabled)
   {
+    {
+      std::lock_guard lock(m_rasterTileProviderMutex);
+      if (m_rasterTileProvider)
+        m_rasterTileProvider->Reconfigure(GetBackgroundTilesURL(), cacheBytes);  // same URL: only the cap
+    }
     SetBackgroundTilesEnabled(false);
     return;
   }
 
-  cacheSizeMB = math::Clamp(cacheSizeMB, kBackgroundTilesMinCacheSizeMB, kBackgroundTilesMaxCacheSizeMB);
-  areaOpacityPct = math::Clamp(areaOpacityPct, kBackgroundTilesMinAreaOpacityPct, kBackgroundTilesMaxAreaOpacityPct);
   settings::Set(kBgTilesEnabledKey, enabled);
   settings::Set(kBgTilesUrlKey, url);
-  settings::Set(kBgTilesCacheSizeMBKey, cacheSizeMB);
-  settings::Set(kBgTilesAreaOpacityKey, areaOpacityPct);
 
   bool const active = !url.empty();
   if (active)
   {
-    auto const cacheBytes = static_cast<uint64_t>(cacheSizeMB) * 1024 * 1024;
+    std::lock_guard lock(m_rasterTileProviderMutex);
     if (m_rasterTileProvider)
       m_rasterTileProvider->Reconfigure(url, cacheBytes);  // clears the cache if the URL changed
     else
-      CreateBackgroundTilesProvider(url, cacheSizeMB);
+      CreateBackgroundTilesProviderLocked(url, cacheSizeMB);
   }
 
   if (m_drapeEngine)
@@ -2674,8 +2694,12 @@ void Framework::SetBackgroundTilesEnabled(bool enabled)
 
   // The provider is created lazily at startup only when the layer was already on; create it here on
   // the first enable so SetTileBackgroundMode(Satellite) has tiles to render.
-  if (active && !m_rasterTileProvider)
-    CreateBackgroundTilesProvider(url, GetBackgroundTilesCacheSize());
+  if (active)
+  {
+    std::lock_guard lock(m_rasterTileProviderMutex);
+    if (!m_rasterTileProvider)
+      CreateBackgroundTilesProviderLocked(url, GetBackgroundTilesCacheSize());
+  }
 
   if (m_drapeEngine)
     m_drapeEngine->SetTileBackgroundMode(active ? dp::BackgroundMode::Satellite : dp::BackgroundMode::Default,

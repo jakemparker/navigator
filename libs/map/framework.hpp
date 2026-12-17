@@ -67,6 +67,7 @@
 
 #include <functional>
 #include <memory>
+#include <mutex>
 #include <string>
 #include <vector>
 
@@ -215,7 +216,9 @@ protected:
 
   drape_ptr<df::DrapeEngine> m_drapeEngine;
 
-  // POC source of raster background tiles (see tileBackgroundReadFn in CreateDrapeEngine).
+  // POC source of raster background tiles (see tileBackgroundReadFn in CreateDrapeEngine). Created
+  // from the UI thread and used from the render thread, so every access holds the mutex.
+  std::mutex m_rasterTileProviderMutex;
   std::unique_ptr<RasterTileProvider> m_rasterTileProvider;
 
   StorageDownloadingPolicy m_storageDownloadingPolicy;
@@ -261,7 +264,8 @@ protected:
   void InitTransliteration();
 
   // Builds m_rasterTileProvider for the given XYZ source and the "bg_tiles" disk cache.
-  void CreateBackgroundTilesProvider(std::string const & url, uint32_t cacheSizeMB);
+  // Caller must hold m_rasterTileProviderMutex.
+  void CreateBackgroundTilesProviderLocked(std::string const & url, uint32_t cacheSizeMB);
 
 public:
   explicit Framework(FrameworkParams const & params = {}, bool loadMaps = true);

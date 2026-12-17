@@ -44,6 +44,21 @@ df::TileKey OmTileAt(double lat, double lon, int omZoom)
   return df::GetTileKeyByPoint(mercator::FromLatLon(lat, lon), omZoom);
 }
 
+// A valid 1x1 RGBA PNG: a tile that decodes, so it is delivered and cached.
+platform::HttpClient::Result PngDownload()
+{
+  static unsigned char constexpr kPng[] = {
+      0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52, 0x00, 0x00,
+      0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4, 0x89, 0x00, 0x00, 0x00,
+      0x0D, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0xF8, 0xCF, 0xC0, 0xF0, 0x1F, 0x00, 0x05, 0x00, 0x01, 0xFF,
+      0x89, 0x99, 0x3D, 0x1D, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82};
+  platform::HttpClient::Result result;
+  result.m_success = true;
+  result.m_errorCode = 200;
+  result.m_serverResponse.assign(reinterpret_cast<char const *>(kPng), sizeof(kPng));
+  return result;
+}
+
 platform::HttpClient::Result FailedDownload()
 {
   platform::HttpClient::Result result;
@@ -91,6 +106,13 @@ public:
                          [this, index] { return index < m_requests.size() && m_requests[index]->m_cancelled; });
   }
 
+  std::string Url(size_t index)
+  {
+    std::lock_guard lock(m_mutex);
+    TEST_LESS(index, m_requests.size(), ());
+    return m_requests[index]->m_url;
+  }
+
   void Complete(size_t index, platform::HttpClient::Result result)
   {
     platform::HttpClient::CompletionHandler handler;
@@ -121,11 +143,13 @@ class ReadyRecorder
 public:
   RTP::TReadyFn GetReadyFn()
   {
-    return [this](df::TileKey const & key, dp::BackgroundMode, std::string const &, uint32_t, uint32_t,
+    return [this](df::TileKey const & key, dp::BackgroundMode, std::string const & imageUid, uint32_t, uint32_t,
                   m2::RectF const &, std::vector<uint8_t> &&)
     {
       std::lock_guard lock(m_mutex);
       ++m_deliveries[key];
+      if (!imageUid.empty())
+        ++m_images;
     };
   }
 
@@ -138,6 +162,13 @@ public:
     return count;
   }
 
+  // Deliveries that carried an image (a failed read is delivered with an empty uid).
+  size_t Images() const
+  {
+    std::lock_guard lock(m_mutex);
+    return m_images;
+  }
+
   size_t Count(df::TileKey const & key) const
   {
     std::lock_guard lock(m_mutex);
@@ -148,7 +179,14 @@ public:
 private:
   mutable std::mutex m_mutex;
   std::unordered_map<df::TileKey, size_t> m_deliveries;
+  size_t m_images = 0;
 };
+
+std::string CachedTilePath(std::string const & cacheSubdir, df::TileKey const & key)
+{
+  auto const src = RasterTileProvider::ToSourceTile(key, 0 /* minZoom */, 19 /* maxZoom */);
+  return base::JoinPath(GetPlatform().WritableDir(), cacheSubdir, src.GetFileName());
+}
 
 RTP::Params TestParams(std::string cacheSubdir)
 {
@@ -359,4 +397,92 @@ UNIT_TEST(RasterTileProvider_ConcurrentCompletionsDeliverEachRequestOnce)
   TEST_EQUAL(ready.Count(), kRequestCount, ());
   for (auto const & key : keys)
     TEST_EQUAL(ready.Count(key), size_t{1}, (key));
+}
+
+UNIT_TEST(RasterTileProvider_DownloadedTileIsDeliveredAndCached)
+{
+  std::string const cacheSubdir = "raster_tile_provider_cache_test";
+  platform::tests_support::ScopedDirCleanup cleanup(base::JoinPath(GetPlatform().WritableDir(), cacheSubdir));
+  ControlledDownloader downloader;
+  ReadyRecorder ready;
+  std::optional<RTP> providerStorage;
+  Platform::ThreadRunner runner;
+  auto & provider = providerStorage.emplace(TestParams(cacheSubdir), ready.GetReadyFn(), downloader.GetDownloadFn());
+  auto const key = OmTileAt(50.584312, 33.724862, 10);
+
+  TEST(provider.RequestTile(key, dp::BackgroundMode::Satellite), ());
+  TEST(downloader.WaitForRequests(1), ());
+  downloader.Complete(0, PngDownload());
+
+  TEST_EQUAL(ready.Images(), size_t{1}, ());
+  TEST(Platform::IsFileExistsByFullPath(CachedTilePath(cacheSubdir, key)), ());
+}
+
+UNIT_TEST(RasterTileProvider_UrlChangeDropsOldSourceTile)
+{
+  std::string const cacheSubdir = "raster_tile_provider_url_change_test";
+  platform::tests_support::ScopedDirCleanup cleanup(base::JoinPath(GetPlatform().WritableDir(), cacheSubdir));
+  ControlledDownloader downloader;
+  ReadyRecorder ready;
+  std::optional<RTP> providerStorage;
+  Platform::ThreadRunner runner;
+  auto & provider = providerStorage.emplace(TestParams(cacheSubdir), ready.GetReadyFn(), downloader.GetDownloadFn());
+  auto const key = OmTileAt(50.584312, 33.724862, 10);
+
+  TEST(provider.RequestTile(key, dp::BackgroundMode::Satellite), ());
+  TEST(downloader.WaitForRequests(1), ());
+
+  provider.Reconfigure("https://other.test/{z}/{x}/{y}.png", 100ull * 1024 * 1024);
+  TEST(downloader.WaitCancelled(0), ("A URL change cancels downloads from the old source"));
+
+  // The old source's tile arrives late: it must be neither shown nor cached for the new source.
+  downloader.Complete(0, PngDownload());
+  TEST_EQUAL(ready.Count(), size_t{0}, ());
+  TEST(!Platform::IsFileExistsByFullPath(CachedTilePath(cacheSubdir, key)), ());
+
+  TEST(provider.RequestTile(key, dp::BackgroundMode::Satellite), ());
+  TEST(downloader.WaitForRequests(2), ());
+  TEST(downloader.Url(1).starts_with("https://other.test/"), (downloader.Url(1)));
+}
+
+UNIT_TEST(RasterTileProvider_CompletionAfterDestructionIsIgnored)
+{
+  std::string const cacheSubdir = "raster_tile_provider_destruction_test";
+  platform::tests_support::ScopedDirCleanup cleanup(base::JoinPath(GetPlatform().WritableDir(), cacheSubdir));
+  ControlledDownloader downloader;
+  ReadyRecorder ready;
+  std::optional<RTP> providerStorage;
+  Platform::ThreadRunner runner;
+  auto & provider = providerStorage.emplace(TestParams(cacheSubdir), ready.GetReadyFn(), downloader.GetDownloadFn());
+  auto const key = OmTileAt(50.584312, 33.724862, 10);
+
+  TEST(provider.RequestTile(key, dp::BackgroundMode::Satellite), ());
+  TEST(downloader.WaitForRequests(1), ());
+
+  providerStorage.reset();
+  downloader.Complete(0, PngDownload());  // a transport callback that outlives the provider
+  TEST_EQUAL(ready.Count(), size_t{0}, ());
+}
+
+UNIT_TEST(RasterTileProvider_OversizedResponseIsRejected)
+{
+  std::string const cacheSubdir = "raster_tile_provider_oversized_test";
+  platform::tests_support::ScopedDirCleanup cleanup(base::JoinPath(GetPlatform().WritableDir(), cacheSubdir));
+  ControlledDownloader downloader;
+  ReadyRecorder ready;
+  std::optional<RTP> providerStorage;
+  Platform::ThreadRunner runner;
+  auto & provider = providerStorage.emplace(TestParams(cacheSubdir), ready.GetReadyFn(), downloader.GetDownloadFn());
+  auto const key = OmTileAt(50.584312, 33.724862, 10);
+
+  TEST(provider.RequestTile(key, dp::BackgroundMode::Satellite), ());
+  TEST(downloader.WaitForRequests(1), ());
+
+  auto result = PngDownload();
+  result.m_serverResponse.resize(5 * 1024 * 1024);  // over the 4 MB limit, valid PNG header
+  downloader.Complete(0, std::move(result));
+
+  TEST_EQUAL(ready.Count(key), size_t{1}, ("Reported as a failed read"));
+  TEST_EQUAL(ready.Images(), size_t{0}, ());
+  TEST(!Platform::IsFileExistsByFullPath(CachedTilePath(cacheSubdir, key)), ());
 }

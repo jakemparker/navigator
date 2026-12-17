@@ -10,10 +10,12 @@
 
 #include "base/thread_pool_delayed.hpp"
 
+#include <atomic>
 #include <functional>
 #include <list>
 #include <memory>
 #include <mutex>
+#include <shared_mutex>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -54,10 +56,13 @@ public:
   using TCancelFn = std::function<void()>;
   // Injectable transport start function. Production uses HttpClient; tests keep and complete the
   // handlers in a controlled order to exercise cancellation and concurrent completion races.
+  // The handler must be invoked asynchronously, never from inside the start function itself.
   using TDownloadFn =
       std::function<TCancelFn(std::string const & url, platform::HttpClient::CompletionHandler handler)>;
 
   RasterTileProvider(Params params, TReadyFn onReady, TDownloadFn downloadFn = {});
+  // Waits for any cache read or download completion that is running, and makes queued ones no-ops.
+  ~RasterTileProvider();
 
   // Called on the render thread for every newly visible tile. Schedules cache reads on the File
   // thread and starts asynchronous downloads on a cache miss.
@@ -68,7 +73,8 @@ public:
   void CancelTile(df::TileKey const & tileKey, dp::BackgroundMode mode);
 
   // Live-updates m_params.m_urlTemplate and m_params.m_maxCacheBytes (thread-safe). When the URL
-  // changes the on-disk cache is cleared, since cached z/x/y now map to a different source.
+  // changes, requests in flight are dropped and the on-disk cache is cleared, since cached z/x/y
+  // now map to a different source.
   void Reconfigure(std::string urlTemplate, uint64_t maxCacheBytes);
 
   // Source web-mercator XYZ tile plus the UV sub-rect within it that the given OM tile maps to.
@@ -94,7 +100,7 @@ public:
 private:
   // Starts a non-blocking HTTP request; its completion handler decodes, caches and delivers the tile.
   void StartDownload(df::TileKey const & tileKey, dp::BackgroundMode mode, std::string const & url,
-                     SourceTile const & src, uint64_t requestId);
+                     SourceTile const & src, uint64_t requestId, uint64_t configGeneration);
 
   bool IsActive(df::TileKey const & tileKey, uint64_t requestId) const;
   // Removes a specific request instance. An older completion must not remove a replacement request
@@ -108,11 +114,13 @@ private:
   // Marks a cached tile (by file name) as most-recently-used (on a cache hit).
   void TouchCacheEntry(std::string const & name);
   // Registers a freshly-written tile (by file name), then evicts least-recently-used files over the cap.
-  void AddCacheEntry(std::string const & name, uint64_t size);
+  // Caller must hold m_cacheMutex.
+  void AddCacheEntryLocked(std::string const & name, uint64_t size);
   // Evicts oldest entries until the total is within the cap. Caller must hold m_cacheMutex.
   void EvictDiskCacheLocked();
-  // Deletes every cached file and resets the index. Caller must hold m_cacheMutex.
-  void ClearDiskCacheLocked();
+  // Deletes every tile file in the cache dir, indexed or not, and resets the index. Runs on the File
+  // thread so it comes after InitDiskCache's scan.
+  void ClearDiskCache();
 
   static void LogConfig(std::string const & urlTemplate, uint64_t maxCacheBytes);
 
@@ -132,6 +140,19 @@ private:
   };
   std::unordered_map<df::TileKey, ActiveRequest> m_active;
   uint64_t m_nextRequestId = 0;
+  // Bumped (under m_activeMutex) whenever the URL changes. A download started under an older
+  // generation belongs to the previous source, so its bytes are never written to the cache.
+  std::atomic<uint64_t> m_configGeneration{0};
+
+  // Shared with every task this provider queues on the File thread or hands to the transport. Each
+  // task holds a shared lock while it runs and does nothing once m_alive is false; the destructor
+  // takes the exclusive lock, so it waits for running tasks and stops queued ones.
+  struct LifeGuard
+  {
+    std::shared_mutex m_mutex;
+    bool m_alive = true;
+  };
+  std::shared_ptr<LifeGuard> const m_guard = std::make_shared<LifeGuard>();
 
   // On-disk cache index, keyed by tile file name. m_lru orders names front (LRU) -> back (MRU);
   // m_cacheBytes is the tracked total. Guarded by m_cacheMutex.

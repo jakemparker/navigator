@@ -175,9 +175,12 @@ struct SatelliteImageryView: View {
     private func apply() {
         guard isLoaded else { return }
 
-        // An unusable URL is not saved: keep the last good one, so a half-typed edit doesn't lose it.
-        let savedUrl = (trimmedUrl.isEmpty || isUrlValid) ? trimmedUrl : FrameworkHelper.backgroundTilesURL()
-        let enabled = isEnabled && FrameworkHelper.isWellFormedBackgroundTilesURL(savedUrl)
+        // An unusable URL is not saved: keep the last good one and whether it was on, so a half-typed
+        // edit changes nothing. (Typing it switches the toggle off on screen, but that isn't the user's choice.)
+        let isUrlUsable = trimmedUrl.isEmpty || isUrlValid
+        let savedUrl = isUrlUsable ? trimmedUrl : FrameworkHelper.backgroundTilesURL()
+        let wantsEnabled = isUrlUsable ? isEnabled : FrameworkHelper.isBackgroundTilesEnabled()
+        let enabled = wantsEnabled && FrameworkHelper.isWellFormedBackgroundTilesURL(savedUrl)
 
         FrameworkHelper.setBackgroundTiles(enabled,
                                            url: savedUrl,
