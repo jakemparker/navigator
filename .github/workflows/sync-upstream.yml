@@ -132,10 +132,10 @@ jobs:
             echo "Conflicting files:"
             sed 's/^/- `/; s/$/`/' "$RUNNER_TEMP/conflicts.txt"
             echo
-            echo "To resolve locally:"
+            echo "To resolve locally (on a sync/resolve-* branch, so the code style check covers your fixes):"
             echo '```bash'
             echo "git remote add upstream $UPSTREAM_URL  # once"
-            echo "git fetch upstream && git switch -c $BRANCH origin/main && git merge upstream/main"
+            echo "git fetch upstream && git switch -c ${BRANCH/sync\/upstream-/sync/resolve-} origin/main && git merge upstream/main"
             echo '```'
           } > "$RUNNER_TEMP/body.md"
           cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"

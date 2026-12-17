@@ -36,9 +36,11 @@ concurrency:
 
 jobs:
   clang-format:
-    # Not on the weekly upstream sync PRs (sync/upstream-*): that code is CoMaps', which
-    # doesn't run this formatter, so the check would flag their lines, not Navigator's.
-    if: ${{ !startsWith(github.head_ref || github.ref_name, 'sync/upstream-') }}
+    # Not on the weekly upstream sync PRs (sync/upstream-* branches in this repository): that
+    # code is CoMaps', which doesn't run this formatter, so the check would flag their lines,
+    # not Navigator's. A fork's branch with that name is still checked, and hand-resolved sync
+    # conflicts go on sync/resolve-* branches (see sync-upstream.yml), which are checked too.
+    if: ${{ !(startsWith(github.head_ref || github.ref_name, 'sync/upstream-') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
