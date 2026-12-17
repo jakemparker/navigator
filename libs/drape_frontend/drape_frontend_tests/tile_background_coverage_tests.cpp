@@ -86,8 +86,11 @@ public:
     int const bgZoom = df::GetTileBackgroundZoom(drawZoom, screen.isPerspective());
     TEST_EQUAL(bgZoom, df::ClipTileZoomByMaxDataZoom(drawZoom), ());
     auto const coverage = df::CalcTilesCoverage(rect, bgZoom, nullptr /* processTile */);
-    // The uncapped HiDPI grid requests 529 tiles for this expanded viewport.
-    TEST_EQUAL(coverage.GetTilesCount(), 42, ());
+    // The uncapped HiDPI grid (zoom 19) would request 625 tiles for this expanded viewport; the data
+    // grid keeps it to 7x7. Organic Maps expects 42 here: its tile-scale increment is fractional
+    // (log2(1024 / 256 / 3) = 0.415), while CoMaps rounds it down to 0, so the same draw zoom shows
+    // about 1.33x more ground across in CoMaps.
+    TEST_EQUAL(coverage.GetTilesCount(), 49, ());
 
     m_renderer.OnUpdateViewport(make_ref<dp::GraphicsContext>(&m_context), coverage, bgZoom);
     TEST_EQUAL(m_reads.size(), coverage.GetTilesCount(), ());
