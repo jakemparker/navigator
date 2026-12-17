@@ -133,7 +133,7 @@
 /* Used for bookmark editing */
 "done" = "Feito";
 /* Prints version number in About dialog */
-"version" = "Versión de CoMaps: %@";
+"version" = "Versión de Navigator: %@";
 "version %@ (%@)" = "Versión %@ (%@)";
 "version: %@ (%@)\nmap data: %@" = "Versión: %@ (%@)\nDatos do mapa: %@";
 /* Title for tracks category in bookmarks manager */
@@ -411,7 +411,7 @@
 /* OpenStreetMap Profile */
 "osm_profile" = "Perfil de OpenStreetMap";
 "osm_profile_promt" = "Cre unha conta de OpenStreetMap ou inicie sesión para publicar as súas edicións no mapa para o mundo.";
-"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) é un proxecto comunitario para construír un mapa libre e aberto. É a principal fonte de datos cartográficos de CoMaps e funciona de forma similar a Wikipedia. Vostede pode engadir ou editar lugares e estes pasan a estar dispoñibles para millóns de usuarios de todo o mundo. \nÚnase á comunidade e axude a crear un mapa mellor para todos!";
+"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) é un proxecto comunitario para construír un mapa libre e aberto. É a principal fonte de datos cartográficos de Navigator e funciona de forma similar a Wikipedia. Vostede pode engadir ou editar lugares e estes pasan a estar dispoñibles para millóns de usuarios de todo o mundo. \nÚnase á comunidade e axude a crear un mapa mellor para todos!";
 "osm_profile_login" = "Iniciar sesión na conta de OpenStreetMap";
 "osm_profile_reauthorize_promt" = "A conta de OpenStreetMap foi desconectada desta aplicación";
 "osm_profile_reauthorize" = "Volver conectar con OpenStreetMap";
@@ -484,13 +484,13 @@
 /* Title for OSM note section in the editor */
 "editor_other_info" = "Nota para os voluntarios de OpenStreetMap (opcional)";
 "editor_detailed_description_hint" = "Comentario detallado";
-"editor_detailed_description" = "Os cambios que suxeriu enviaranse á comunidade de OpenStreetMap. Describa os detalles que non poden editarse en CoMaps.";
+"editor_detailed_description" = "Os cambios que suxeriu enviaranse á comunidade de OpenStreetMap. Describa os detalles que non poden editarse en Navigator.";
 "editor_more_about_osm" = "Máis sobre OpenStreetMap";
 "editor_operator" = "Operador";
 /* To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... */
 "operator" = "Operador: %@";
 "editor_category_unsuitable_title" = "Non acha unha categoría adecuada?";
-"editor_category_unsuitable_text" = "CoMaps permite engadir unicamente categorías de puntos sinxelos, é dicir, non cidades, estradas, lagos, contornos de edificios, etc. Por favor, engada ditas categorías directamente <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Consulte nosa <a href=\"https://www.comaps.app/support/advanced-map-editing/\">guía</a> para obter instrucións detalladas paso a paso.";
+"editor_category_unsuitable_text" = "Navigator permite engadir unicamente categorías de puntos sinxelos, é dicir, non cidades, estradas, lagos, contornos de edificios, etc. Por favor, engada ditas categorías directamente <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Consulte nosa <a href=\"https://www.comaps.app/support/advanced-map-editing/\">guía</a> para obter instrucións detalladas paso a paso.";
 "downloader_no_downloaded_maps_title" = "Non descargou ningún mapa";
 "downloader_no_downloaded_maps_message" = "Descargue mapas para atopar a localización e navegar sen conexión.";
 "current_location_unknown_error_title" = "Descoñécese a localización actual.";
@@ -504,7 +504,7 @@
 "location_services_disabled_on_device_2" = "2. Seleccione Privacidade";
 "location_services_disabled_on_device_3" = "3. Seleccione Localización";
 "location_services_disabled_on_device_4" = "4. Active a Localización";
-"location_services_disabled_on_device_additional_message" = "Ou seguir utilizando CoMaps sen localización";
+"location_services_disabled_on_device_additional_message" = "Ou seguir utilizando Navigator sen localización";
 /* abbreviation for meters */
 "m" = "m";
 /* abbreviation for kilometers */
@@ -552,7 +552,7 @@
 "off_recent_track_background_button" = "Desactivar";
 /* For sharing via SMS and so on */
 "sharing_call_action_look" = "Comproba";
-"recent_track_background_dialog_message" = "CoMaps usa a súa localización en segundo plano para gravar a ruta recentemente percorrido.";
+"recent_track_background_dialog_message" = "Navigator usa a súa localización en segundo plano para gravar a ruta recentemente percorrido.";
 "general_settings" = "Configuración xeral";
 /* For the first routing */
 "accept" = "Aceptar";
@@ -781,9 +781,9 @@
 /* App tip #09 */
 "app_tip_09" = "O noso principal obxectivo é crear mapas rápidos, centrados na privacidade e fáciles de utilizar que lle encantarán.";
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
-"car_used_on_the_phone_screen" = "Agora usa CoMaps na pantalla do teléfono";
+"car_used_on_the_phone_screen" = "Agora usa Navigator na pantalla do teléfono";
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
-"car_used_on_the_car_screen" = "Agora usa CoMaps na pantalla do coche";
+"car_used_on_the_car_screen" = "Agora usa Navigator na pantalla do coche";
 /* Displayed on the phone screen. Button to display maps on the phone screen instead of a car */
 "car_continue_on_the_phone" = "Pasar ao teléfono";
 /* Displayed on the Android Auto or CarPlay screen. Button to display maps on the car screen instead of a phone. Must be no more than 18 symbols! */
@@ -902,7 +902,7 @@
 "custom_map_server_error_scheme" = "The URL must start with http:// or https://";
 "stars_4" = "4 Estrelas";
 "stars_2" = "2 Estrelas";
-"custom_map_server_map_series" = "This version of CoMaps is using map series %@.";
+"custom_map_server_map_series" = "This version of Navigator is using map series %@.";
 "not_set" = "Not set";
 "custom_map_server" = "Custom Map Server";
 "stars_3" = "3 Estrelas";
@@ -910,3 +910,24 @@
 "custom_map_server_message" = "Override the default map download server used for map downloads. Leave empty to use the default CoMaps map server.";
 "category_picnic" = "Picnic Table";
 "category_shelter" = "Shelter";
+
+/* Settings: title of the satellite imagery (custom raster tiles) screen */
+"pref_bg_tiles_title" = "Imaxes por satélite";
+/* Settings «Satellite Imagery»: title of the tile server URL input field */
+"pref_bg_tiles_url_title" = "URL do servidor";
+/* Settings «Satellite Imagery»: shown under the Server URL field when its value is malformed */
+"pref_bg_tiles_url_error" = "Introduce un URL válido con {z}/{x}/{y}";
+/* Settings «Satellite Imagery»: title of the on-disk tile cache size limit (in megabytes) */
+"pref_bg_tiles_size_title" = "Tamaño da caché (MB)";
+/* Settings «Satellite Imagery»: opacity of vector area objects drawn over the imagery */
+"pref_bg_tiles_opacity_title" = "Opacidade dos obxectos de área";
+/* Settings «Satellite Imagery»: legal note that the user is responsible for the custom tile source they configure */
+"pref_bg_tiles_disclaimer" = "As fontes de teselas personalizadas fornéceas vostede. Utilice só servizos aos que teña permiso de acceso. Vostede é responsable da atribución, os termos da licenza, as claves API, as cotas e os límites de uso.";
+/* Map layers menu: toggle button for the satellite imagery layer */
+"button_layer_satellite" = "Satélite";
+/* Settings «Satellite Imagery»: footer under the Server URL field */
+"pref_bg_tiles_url_hint" = "Enter an XYZ tile server address that includes {z}, {x}, and {y}, for example https://example.com/{z}/{x}/{y}.jpg";
+/* Settings «Satellite Imagery»: toggle that shows the imagery on the map */
+"pref_bg_tiles_show" = "Show on map";
+/* Settings «Satellite Imagery»: explains the area objects opacity slider */
+"pref_bg_tiles_opacity_hint" = "Controls how strongly parks, water, and other filled areas are drawn over the imagery. 0% hides them.";

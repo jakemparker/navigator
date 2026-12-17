@@ -18,6 +18,9 @@ struct CoverageResult
   int m_maxTileX = 0;
   int m_minTileY = 0;
   int m_maxTileY = 0;
+
+  bool IsOneTile() const { return m_minTileX + 1 == m_maxTileX && m_minTileY + 1 == m_maxTileY; }
+  size_t GetTilesCount() const { return size_t(m_maxTileX - m_minTileX) * size_t(m_maxTileY - m_minTileY); }
 };
 
 // This function determines the tiles coverage in specified zoom level.

@@ -133,7 +133,7 @@
 /* Used for bookmark editing */
 "done" = "Končano";
 /* Prints version number in About dialog */
-"version" = "Različica CoMaps: %@";
+"version" = "Različica Navigator: %@";
 "version %@ (%@)" = "Različica %@ (%@)";
 "version: %@ (%@)\nmap data: %@" = "Različica: %@ (%@)\nPodatki zemljevida: %@";
 /* Title for tracks category in bookmarks manager */
@@ -411,7 +411,7 @@
 /* OpenStreetMap Profile */
 "osm_profile" = "Profil OpenStreetMap";
 "osm_profile_promt" = "Ustvarite si račun na OpenStreetMap ali se prijavite za objavo svojih urejanj zemljevida.";
-"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) je projekt skupnosti, ki razvija brezplačen in odprt zemljevid. Je glavni vir podatkov v CoMaps in deluje podobno Wikipediji. Dodajate ali urejate lahko kraje in ti postanejo na voljo milijonom uporabnikom po vsem svetu.\nPridružite se skupnosti in pomagajte izboljšati zemljevid za vse!";
+"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) je projekt skupnosti, ki razvija brezplačen in odprt zemljevid. Je glavni vir podatkov v Navigator in deluje podobno Wikipediji. Dodajate ali urejate lahko kraje in ti postanejo na voljo milijonom uporabnikom po vsem svetu.\nPridružite se skupnosti in pomagajte izboljšati zemljevid za vse!";
 "osm_profile_login" = "Prijava v OpenStreetMap";
 "osm_profile_reauthorize_promt" = "Povzava računa OpenStreetMap na to orodje je bila prekinjena";
 "osm_profile_reauthorize" = "Ponovno povezovanje z OpenStreetMap";
@@ -484,13 +484,13 @@
 /* Title for OSM note section in the editor */
 "editor_other_info" = "Komentar za prostovoljce na OpenStreetMap (neobvezno)";
 "editor_detailed_description_hint" = "Podrobni komentar";
-"editor_detailed_description" = "Spremembe zemljevida, ki ste jih predlagali, bodo poslane skupnosti OpenStreetMap. Opišite kakršnekoli podrobnosti, ki jih ne morete urediti v CoMapsu.";
+"editor_detailed_description" = "Spremembe zemljevida, ki ste jih predlagali, bodo poslane skupnosti OpenStreetMap. Opišite kakršnekoli podrobnosti, ki jih ne morete urediti v Navigatoru.";
 "editor_more_about_osm" = "Več o OpenStreetMap";
 "editor_operator" = "Izvajalec";
 /* To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... */
 "operator" = "Upravitelj: %@";
 "editor_category_unsuitable_title" = "Ne najdete primerne kategorije?";
-"editor_category_unsuitable_text" = "CoMaps omogoča dodajanje preprostih točkovnih kategorij, ne pa mest, cest, jezer, obrisov stavb itd. Tovrstne kategorije dodajte neposredno na <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Natančna navodila si preberite v <a href=\"https://www.comaps.app/support/advanced-map-editing/\">vodiču</a>.";
+"editor_category_unsuitable_text" = "Navigator omogoča dodajanje preprostih točkovnih kategorij, ne pa mest, cest, jezer, obrisov stavb itd. Tovrstne kategorije dodajte neposredno na <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Natančna navodila si preberite v <a href=\"https://www.comaps.app/support/advanced-map-editing/\">vodiču</a>.";
 "downloader_no_downloaded_maps_title" = "Prenesli niste nobenih zemljevidov";
 "downloader_no_downloaded_maps_message" = "Prenesite zemljevide za iskanje in usmerjanje brez povezave.";
 "current_location_unknown_error_title" = "Trenutni položaj je neznan.";
@@ -504,7 +504,7 @@
 "location_services_disabled_on_device_2" = "2. Izberite Zasebnost";
 "location_services_disabled_on_device_3" = "3. Izberite Položajne storitve";
 "location_services_disabled_on_device_4" = "4. Vklopite položajne storitve";
-"location_services_disabled_on_device_additional_message" = "Ali pa nadaljujete z uporabo CoMaps brez položaja";
+"location_services_disabled_on_device_additional_message" = "Ali pa nadaljujete z uporabo Navigator brez položaja";
 /* abbreviation for meters */
 "m" = "m";
 /* abbreviation for kilometers */
@@ -552,7 +552,7 @@
 "off_recent_track_background_button" = "Onemogoči";
 /* For sharing via SMS and so on */
 "sharing_call_action_look" = "Poglejte si";
-"recent_track_background_dialog_message" = "CoMaps v ozadju dostopa do vašega položaja za snemanje vaše nedavno prepotovane poti.";
+"recent_track_background_dialog_message" = "Navigator v ozadju dostopa do vašega položaja za snemanje vaše nedavno prepotovane poti.";
 "general_settings" = "Splošne nastavitve";
 /* For the first routing */
 "accept" = "Potrdi";
@@ -781,9 +781,9 @@
 /* App tip #09 */
 "app_tip_09" = "Naš cilj je ustvariti učinkovite in enostavne zemljevide, ki spoštujejo zasebnost in vam koristijo.";
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
-"car_used_on_the_phone_screen" = "CoMaps zdaj uporabljate na zaslonu telefona";
+"car_used_on_the_phone_screen" = "Navigator zdaj uporabljate na zaslonu telefona";
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
-"car_used_on_the_car_screen" = "Trenutno uporabljate CoMaps na zaslonu vozila";
+"car_used_on_the_car_screen" = "Trenutno uporabljate Navigator na zaslonu vozila";
 /* Displayed on the phone screen. Button to display maps on the phone screen instead of a car */
 "car_continue_on_the_phone" = "Nadaljuj na telefonu";
 /* Displayed on the Android Auto or CarPlay screen. Button to display maps on the car screen instead of a phone. Must be no more than 18 symbols! */
@@ -808,7 +808,7 @@
 /* Title for the "iCloud Is Disabled" alert. */
 "icloud_disabled_title" = "iCloud je onemogočen";
 /* Message for the "iCloud is Disabled" alert. */
-"icloud_disabled_message" = "Za uporabo te zmogljivosti omogočite iCloud za CoMaps v nastavitvah vašega Applovega računa.";
+"icloud_disabled_message" = "Za uporabo te zmogljivosti omogočite iCloud za Navigator v nastavitvah vašega Applovega računa.";
 /* Title for the "Enable iCloud Synchronization" alert's "Enable" action button. */
 "enable" = "Omogoči";
 /* Title for the "Enable iCloud Synchronization" alert's "Backup" action button. */
@@ -902,7 +902,7 @@
 "custom_map_server_error_scheme" = "URL se mora začeti z http:// ali https://";
 "stars_4" = "4-zvezdično";
 "stars_2" = "2-zvezdično";
-"custom_map_server_map_series" = "Ta različica CoMaps uporablja serijo zemljevidov %@.";
+"custom_map_server_map_series" = "Ta različica Navigator uporablja serijo zemljevidov %@.";
 "not_set" = "Ni nastavljeno";
 "custom_map_server" = "Zemljevidni strežnik po meri";
 "stars_3" = "3-zvezdično";
@@ -910,3 +910,24 @@
 "custom_map_server_message" = "Prepiše privzeti strežnik za prenos zemljevida. Pustite prazno, če želite uporabiti privzeti zemljevidni strežnik CoMaps.";
 "category_picnic" = "Picnic Table";
 "category_shelter" = "Shelter";
+
+/* Settings: title of the satellite imagery (custom raster tiles) screen */
+"pref_bg_tiles_title" = "Satelitske slike";
+/* Settings «Satellite Imagery»: title of the tile server URL input field */
+"pref_bg_tiles_url_title" = "URL strežnika";
+/* Settings «Satellite Imagery»: shown under the Server URL field when its value is malformed */
+"pref_bg_tiles_url_error" = "Vnesite veljaven URL z {z}/{x}/{y}";
+/* Settings «Satellite Imagery»: title of the on-disk tile cache size limit (in megabytes) */
+"pref_bg_tiles_size_title" = "Velikost predpomnilnika (MB)";
+/* Settings «Satellite Imagery»: opacity of vector area objects drawn over the imagery */
+"pref_bg_tiles_opacity_title" = "Neprosojnost ploskovnih objektov";
+/* Settings «Satellite Imagery»: legal note that the user is responsible for the custom tile source they configure */
+"pref_bg_tiles_disclaimer" = "Vire ploščic po meri zagotavljate sami. Uporabljajte samo storitve, do katerih imate dovoljen dostop. Sami ste odgovorni za navedbo avtorstva, licenčne pogoje, ključe API, kvote in omejitve uporabe.";
+/* Map layers menu: toggle button for the satellite imagery layer */
+"button_layer_satellite" = "Satelit";
+/* Settings «Satellite Imagery»: footer under the Server URL field */
+"pref_bg_tiles_url_hint" = "Enter an XYZ tile server address that includes {z}, {x}, and {y}, for example https://example.com/{z}/{x}/{y}.jpg";
+/* Settings «Satellite Imagery»: toggle that shows the imagery on the map */
+"pref_bg_tiles_show" = "Show on map";
+/* Settings «Satellite Imagery»: explains the area objects opacity slider */
+"pref_bg_tiles_opacity_hint" = "Controls how strongly parks, water, and other filled areas are drawn over the imagery. 0% hides them.";

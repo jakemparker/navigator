@@ -16,6 +16,7 @@
 #include "drape_frontend/render_node.hpp"
 #include "drape_frontend/route_shape.hpp"
 #include "drape_frontend/selection_shape.hpp"
+#include "drape_frontend/tile_key.hpp"
 #include "drape_frontend/tile_utils.hpp"
 #include "drape_frontend/traffic_generator.hpp"
 #include "drape_frontend/transit_scheme_builder.hpp"
@@ -24,8 +25,10 @@
 #include "drape_frontend/user_marks_provider.hpp"
 
 #include "drape/accessibility_data.hpp"
+#include "drape/drape_global.hpp"
 #include "drape/pointers.hpp"
 #include "drape/render_bucket.hpp"
+#include "drape/texture_types.hpp"
 
 #include "platform/location.hpp"
 
@@ -1416,5 +1419,148 @@ public:
 
 private:
   std::optional<Arrow3dCustomDecl> m_arrow3dCustomDecl;
+};
+
+class AddTileBackgroundImageMessage : public Message
+{
+public:
+  AddTileBackgroundImageMessage(df::TileKey const & tileKey, std::string const & uid, uint32_t width, uint32_t height,
+                                dp::TextureFormat format, dp::BackgroundMode mode, std::vector<uint8_t> && bytes)
+    : m_tileKey(tileKey)
+    , m_uid(uid)
+    , m_width(width)
+    , m_height(height)
+    , m_format(format)
+    , m_mode(mode)
+    , m_bytes(std::move(bytes))
+  {}
+
+  Type GetType() const override { return Type::AddTileBackgroundImage; }
+
+  df::TileKey const & GetTileKey() const { return m_tileKey; }
+  std::string const & GetUid() const { return m_uid; }
+  uint32_t GetWidth() const { return m_width; }
+  uint32_t GetHeight() const { return m_height; }
+  dp::TextureFormat GetFormat() const { return m_format; }
+  dp::BackgroundMode GetMode() const { return m_mode; }
+  std::vector<uint8_t> & GetBytes() { return m_bytes; }
+
+private:
+  df::TileKey m_tileKey;
+  std::string m_uid;
+  uint32_t m_width;
+  uint32_t m_height;
+  dp::TextureFormat m_format;
+  dp::BackgroundMode m_mode;
+  std::vector<uint8_t> m_bytes;
+};
+
+class SetTileBackgroundDataMessage : public Message
+{
+public:
+  SetTileBackgroundDataMessage(df::TileKey const & tileKey, std::string const & imageUid, m2::RectF const & rect)
+    : m_tileKey(tileKey)
+    , m_imageUid(imageUid)
+    , m_rect(rect)
+  {}
+
+  Type GetType() const override { return Type::SetTileBackgroundData; }
+
+  df::TileKey const & GetTileKey() const { return m_tileKey; }
+  std::string const & GetImageUid() const { return m_imageUid; }
+  m2::RectF const & GetRect() const { return m_rect; }
+
+private:
+  df::TileKey m_tileKey;
+  std::string m_imageUid;
+  m2::RectF m_rect;
+};
+
+class SetTileBackgroundModeMessage : public Message
+{
+public:
+  SetTileBackgroundModeMessage(dp::BackgroundMode mode, float areaOpacity, bool needInvalidate = false)
+    : m_mode(mode)
+    , m_areaOpacity(areaOpacity)
+    , m_needInvalidate(needInvalidate)
+  {}
+
+  Type GetType() const override { return Type::SetTileBackgroundMode; }
+
+  dp::BackgroundMode GetMode() const { return m_mode; }
+  float GetAreaOpacity() const { return m_areaOpacity; }
+  bool NeedInvalidate() const { return m_needInvalidate; }
+
+private:
+  dp::BackgroundMode m_mode;
+  float m_areaOpacity;
+  bool m_needInvalidate;
+};
+
+class AssignTileBackgroundImageMessage : public Message
+{
+public:
+  AssignTileBackgroundImageMessage(ref_ptr<dp::GraphicsContext> context, df::TileKey const & tileKey,
+                                   std::string const & uid, ref_ptr<dp::TexturePool> texturePool,
+                                   dp::TexturePool::TextureId textureId, dp::BackgroundMode mode)
+    : m_context(context)
+    , m_tileKey(tileKey)
+    , m_uid(uid)
+    , m_texturePool(texturePool)
+    , m_textureId(textureId)
+    , m_mode(mode)
+  {}
+
+  AssignTileBackgroundImageMessage(ref_ptr<dp::GraphicsContext> context, df::TileKey const & tileKey,
+                                   std::string const & uid, ref_ptr<dp::TexturePool> texturePool,
+                                   dp::TexturePool::TextureId textureId, dp::BackgroundMode mode,
+                                   std::vector<uint8_t> && bytes, uint32_t width, uint32_t height)
+    : m_context(context)
+    , m_tileKey(tileKey)
+    , m_uid(uid)
+    , m_texturePool(texturePool)
+    , m_textureId(textureId)
+    , m_mode(mode)
+    , m_bytes(std::move(bytes))
+    , m_width(width)
+    , m_height(height)
+  {}
+
+  ~AssignTileBackgroundImageMessage() override
+  {
+    if (m_context && m_texturePool)
+      m_texturePool->ReleaseTexture(m_context, m_textureId);
+  }
+
+  Type GetType() const override { return Type::AssignTileBackgroundImage; }
+  bool IsGraphicsContextDependent() const override { return true; }
+
+  std::vector<uint8_t> & GetBytes() { return m_bytes; }
+  uint32_t GetWidth() const { return m_width; }
+  uint32_t GetHeight() const { return m_height; }
+
+  df::TileKey const & GetTileKey() const { return m_tileKey; }
+  std::string const & GetUid() const { return m_uid; }
+  ref_ptr<dp::TexturePool> GetTexturePool() const { return m_texturePool; }
+  dp::TexturePool::TextureId GetTextureId() const { return m_textureId; }
+  dp::BackgroundMode GetMode() const { return m_mode; }
+
+  // Use this method to avoid texture release in destructor.
+  void MarkProcessed()
+  {
+    m_context = nullptr;
+    m_texturePool = nullptr;
+  }
+
+private:
+  ref_ptr<dp::GraphicsContext> m_context;
+  df::TileKey m_tileKey;
+  std::string m_uid;
+  ref_ptr<dp::TexturePool> m_texturePool;
+  dp::TexturePool::TextureId m_textureId;
+  dp::BackgroundMode m_mode;
+  std::vector<uint8_t> m_bytes;
+  uint32_t m_width = 0;
+  uint32_t m_height = 0;
 };
 }  // namespace df

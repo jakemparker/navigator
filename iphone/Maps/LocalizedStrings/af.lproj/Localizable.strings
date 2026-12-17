@@ -133,7 +133,7 @@
 /* Used for bookmark editing */
 "done" = "Gereed";
 /* Prints version number in About dialog */
-"version" = "CoMaps weergawe: %@";
+"version" = "Navigator weergawe: %@";
 "version %@ (%@)" = "Weergawe %@ (%@)";
 "version: %@ (%@)\nmap data: %@" = "Weergawe: %@ (%@)\nKaartdata: %@";
 /* Title for tracks category in bookmarks manager */
@@ -411,7 +411,7 @@
 /* OpenStreetMap Profile */
 "osm_profile" = "OpenStreetMap-profiel";
 "osm_profile_promt" = "Skep 'n OpenStreetMap-rekening of meld aan om jou kaartwysigings aan die wêreld te publiseer.";
-"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) is 'n gemeenskapsprojek om 'n gratis en oop kaart te bou. Dit is die hoofbron van kaartdata in CoMaps en werk soortgelyk aan Wikipedia. Jy kan plekke byvoeg of wysig en hulle word beskikbaar vir miljoene gebruikers regoor die wêreld. \nSluit aan by die gemeenskap en help om 'n beter kaart vir almal te maak!";
+"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) is 'n gemeenskapsprojek om 'n gratis en oop kaart te bou. Dit is die hoofbron van kaartdata in Navigator en werk soortgelyk aan Wikipedia. Jy kan plekke byvoeg of wysig en hulle word beskikbaar vir miljoene gebruikers regoor die wêreld. \nSluit aan by die gemeenskap en help om 'n beter kaart vir almal te maak!";
 "osm_profile_login" = "Meld aan by OpenStreetMap-rekening";
 "osm_profile_reauthorize_promt" = "Die OpenStreetMap-rekening is van hierdie toepassing ontkoppel";
 "osm_profile_reauthorize" = "Verbind weer met OpenStreetMap";
@@ -484,13 +484,13 @@
 /* Title for OSM note section in the editor */
 "editor_other_info" = "Nota aan OpenStreetMap-vrywilligers (opsioneel)";
 "editor_detailed_description_hint" = "Gedetailleerde kommentaar";
-"editor_detailed_description" = "U het kaartveranderinge voorgestel wat na die OpenStreetMap-gemeenskap gestuur sal word. Beskryf asb. enige bykomende detail wat nie in CoMaps gewysig kan word nie.";
+"editor_detailed_description" = "U het kaartveranderinge voorgestel wat na die OpenStreetMap-gemeenskap gestuur sal word. Beskryf asb. enige bykomende detail wat nie in Navigator gewysig kan word nie.";
 "editor_more_about_osm" = "Meer oor OpenStreetMap";
 "editor_operator" = "Operateur";
 /* To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... */
 "operator" = "Operateur: %@";
 "editor_category_unsuitable_title" = "Kan u nie 'n geskikte kategorie vind nie?";
-"editor_category_unsuitable_text" = "CoMaps laat toe om slegs eenvoudige puntkategorieë by te voeg, dit beteken geen dorpe, paaie, mere, gebouomlynings, ens. Voeg asseblief sulke kategorieë direk by <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Gaan ons <a href=\"https://www.comaps.app/support/advanced-map-editing/\">gids</a> na vir gedetailleerde stap-vir-stap-instruksies.";
+"editor_category_unsuitable_text" = "Navigator laat toe om slegs eenvoudige puntkategorieë by te voeg, dit beteken geen dorpe, paaie, mere, gebouomlynings, ens. Voeg asseblief sulke kategorieë direk by <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Gaan ons <a href=\"https://www.comaps.app/support/advanced-map-editing/\">gids</a> na vir gedetailleerde stap-vir-stap-instruksies.";
 "downloader_no_downloaded_maps_title" = "U het geen kaarte afgelaai nie";
 "downloader_no_downloaded_maps_message" = "Laai kaarte af om die ligging te soek en vanlyn te navigeer.";
 "current_location_unknown_error_title" = "Huidige ligging is onbekend.";
@@ -504,7 +504,7 @@
 "location_services_disabled_on_device_2" = "2. Kies Privaatheid";
 "location_services_disabled_on_device_3" = "3. Kies Liggingdienste";
 "location_services_disabled_on_device_4" = "4. Skakel Liggingdienste aan";
-"location_services_disabled_on_device_additional_message" = "Of gaan voort om CoMaps sonder ligging te gebruik";
+"location_services_disabled_on_device_additional_message" = "Of gaan voort om Navigator sonder ligging te gebruik";
 /* abbreviation for meters */
 "m" = "m";
 /* abbreviation for kilometers */
@@ -552,7 +552,7 @@
 "off_recent_track_background_button" = "Deaktiveer";
 /* For sharing via SMS and so on */
 "sharing_call_action_look" = "Bekyk";
-"recent_track_background_dialog_message" = "CoMaps gebruik u ligging in die agtergrond om u onlangs berese roete op te neem.";
+"recent_track_background_dialog_message" = "Navigator gebruik u ligging in die agtergrond om u onlangs berese roete op te neem.";
 "general_settings" = "Algemene instellings";
 /* For the first routing */
 "accept" = "Aanvaar";
@@ -781,9 +781,9 @@
 /* App tip #09 */
 "app_tip_09" = "Our main goal is to build fast, privacy-focused, easy-to-use maps that you will love.";
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
-"car_used_on_the_phone_screen" = "You are now using CoMaps on the phone screen";
+"car_used_on_the_phone_screen" = "You are now using Navigator on the phone screen";
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
-"car_used_on_the_car_screen" = "You are now using CoMaps on the car screen";
+"car_used_on_the_car_screen" = "You are now using Navigator on the car screen";
 /* Displayed on the phone screen. Button to display maps on the phone screen instead of a car */
 "car_continue_on_the_phone" = "Continue on the phone";
 /* Displayed on the Android Auto or CarPlay screen. Button to display maps on the car screen instead of a phone. Must be no more than 18 symbols! */
@@ -902,7 +902,7 @@
 "custom_map_server_error_scheme" = "The URL must start with http:// or https://";
 "stars_4" = "4-star";
 "stars_2" = "2-star";
-"custom_map_server_map_series" = "This version of CoMaps is using map series %@.";
+"custom_map_server_map_series" = "This version of Navigator is using map series %@.";
 "not_set" = "Not set";
 "custom_map_server" = "Custom Map Server";
 "stars_3" = "3-star";
@@ -910,3 +910,24 @@
 "custom_map_server_message" = "Override the default map download server used for map downloads. Leave empty to use the default CoMaps map server.";
 "category_picnic" = "Picnic Table";
 "category_shelter" = "Shelter";
+
+/* Settings: title of the satellite imagery (custom raster tiles) screen */
+"pref_bg_tiles_title" = "Satellietbeelde";
+/* Settings «Satellite Imagery»: title of the tile server URL input field */
+"pref_bg_tiles_url_title" = "Bediener-URL";
+/* Settings «Satellite Imagery»: shown under the Server URL field when its value is malformed */
+"pref_bg_tiles_url_error" = "Voer 'n geldige URL met {z}/{x}/{y} in";
+/* Settings «Satellite Imagery»: title of the on-disk tile cache size limit (in megabytes) */
+"pref_bg_tiles_size_title" = "Kasgrootte (MB)";
+/* Settings «Satellite Imagery»: opacity of vector area objects drawn over the imagery */
+"pref_bg_tiles_opacity_title" = "Ondeursigtigheid van area-objekte";
+/* Settings «Satellite Imagery»: legal note that the user is responsible for the custom tile source they configure */
+"pref_bg_tiles_disclaimer" = "Pasgemaakte teëlbronne word deur jou verskaf. Gebruik slegs dienste waartoe jy toegang mag hê. Jy is verantwoordelik vir erkenning, lisensievoorwaardes, API-sleutels, kwotas en gebruiksgrense.";
+/* Map layers menu: toggle button for the satellite imagery layer */
+"button_layer_satellite" = "Satelliet";
+/* Settings «Satellite Imagery»: footer under the Server URL field */
+"pref_bg_tiles_url_hint" = "Enter an XYZ tile server address that includes {z}, {x}, and {y}, for example https://example.com/{z}/{x}/{y}.jpg";
+/* Settings «Satellite Imagery»: toggle that shows the imagery on the map */
+"pref_bg_tiles_show" = "Show on map";
+/* Settings «Satellite Imagery»: explains the area objects opacity slider */
+"pref_bg_tiles_opacity_hint" = "Controls how strongly parks, water, and other filled areas are drawn over the imagery. 0% hides them.";

@@ -1245,7 +1245,7 @@ line|z14-[highway=road]::border,
 line|z14-[highway=living_street]::border,
 line|z15-[highway=service]::border,
 line|z15-[highway=busway]::border,
-{casing-color: @minor_road_border; casing-opacity: 0.1;}
+{casing-color: @minor_road_border; casing-opacity: 0.16;}
 
 line|z14-[highway=pedestrian]::border,
 line|z14-[highway=ford]::border,

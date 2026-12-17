@@ -107,6 +107,10 @@ public:
     OnEnterBackground,
     Arrow3dRecache,
     VisualScaleChanged,
+    AddTileBackgroundImage,
+    SetTileBackgroundData,
+    SetTileBackgroundMode,
+    AssignTileBackgroundImage
   };
 
   virtual ~Message() = default;

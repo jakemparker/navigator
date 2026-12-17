@@ -67,6 +67,7 @@
 
 #include <functional>
 #include <memory>
+#include <mutex>
 #include <string>
 #include <vector>
 
@@ -112,6 +113,8 @@ class Loader;
 /// Uncomment line to make fixed position settings and
 /// build version for screenshots.
 // #define FIXED_LOCATION
+
+class RasterTileProvider;
 
 /**
  * @brief Initialization parameters for the framework.
@@ -213,6 +216,11 @@ protected:
 
   drape_ptr<df::DrapeEngine> m_drapeEngine;
 
+  // POC source of raster background tiles (see tileBackgroundReadFn in CreateDrapeEngine). Created
+  // from the UI thread and used from the render thread, so every access holds the mutex.
+  std::mutex m_rasterTileProviderMutex;
+  std::unique_ptr<RasterTileProvider> m_rasterTileProvider;
+
   StorageDownloadingPolicy m_storageDownloadingPolicy;
   storage::Storage m_storage;
   bool m_enabledDiffs;
@@ -254,6 +262,10 @@ protected:
   void OnViewportChanged(ScreenBase const & screen);
 
   void InitTransliteration();
+
+  // Builds m_rasterTileProvider for the given XYZ source and the "bg_tiles" disk cache.
+  // Caller must hold m_rasterTileProviderMutex.
+  void CreateBackgroundTilesProviderLocked(std::string const & url, uint32_t cacheSizeMB);
 
 public:
   explicit Framework(FrameworkParams const & params = {}, bool loadMaps = true);
@@ -859,6 +871,30 @@ public:
   void RefreshMapLanguage();
   localisation::AlternativeMapLanguageHandling GetAlternativeMapLanguageHandling();
   void SetAlternativeMapLanguageHandling(localisation::AlternativeMapLanguageHandling const alternativeMapLanguageHandling = localisation::AlternativeMapLanguageHandling::LocalOnly);
+
+  // Custom raster background tiles (user-provided XYZ {z}/{x}/{y} source). SetBackgroundTiles is the
+  // single apply entry point for the settings UI (call it when the tiles settings are committed):
+  // it persists all values (kept even while disabled) and applies them. cacheSizeMB and
+  // areaOpacityPct are clamped to the limits below. areaOpacityPct is the opacity of vector area
+  // fills drawn over the imagery (0 hides them). The layer renders only when enabled AND a non-empty
+  // URL is set.
+  static uint32_t constexpr kBackgroundTilesMinCacheSizeMB = 1;
+  static uint32_t constexpr kBackgroundTilesMaxCacheSizeMB = 1000;
+  static uint32_t constexpr kBackgroundTilesMinAreaOpacityPct = 0;
+  static uint32_t constexpr kBackgroundTilesMaxAreaOpacityPct = 100;
+
+  void SetBackgroundTiles(bool enabled, std::string url, uint32_t cacheSizeMB, uint32_t areaOpacityPct);
+  // Flips only the on/off flag, keeping the configured URL / cache size / area opacity. Lighter than
+  // SetBackgroundTiles: it just switches the rendered mode (creating the provider on first enable).
+  void SetBackgroundTilesEnabled(bool enabled);
+  static std::string GetBackgroundTilesURL();
+  static bool IsBackgroundTilesEnabled();
+  static uint32_t GetBackgroundTilesCacheSize();
+  static uint32_t GetBackgroundTilesAreaOpacity();
+  // Basic sanity check for a user-entered XYZ template: requires an http(s):// scheme, a non-empty host,
+  // and all three {z}/{x}/{y} placeholders present literally (the braces must not be percent-encoded).
+  // The settings UI calls this before committing and refuses to close on an enabled, malformed URL.
+  static bool IsWellFormedBackgroundTilesURL(std::string const & url);
 
   void SetFontScaleFactor(double scaleFactor);
   double LoadFontScaleFactor();

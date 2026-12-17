@@ -15,6 +15,9 @@ namespace df
 {
 struct TileKey
 {
+  // Zoom level 0 is never a valid render zoom (levels start at 1), so it marks "no zoom".
+  static constexpr uint8_t kNoZoom = 0;
+
   TileKey();
   TileKey(int x, int y, uint8_t zoomLevel);
   TileKey(TileKey const & key, uint64_t generation, uint64_t userMarksGeneration);
@@ -55,3 +58,12 @@ struct TileKeyStrictComparator
 
 std::string DebugPrint(TileKey const & key);
 }  // namespace df
+
+namespace std
+{
+template <>
+struct hash<df::TileKey>
+{
+  size_t operator()(df::TileKey const & key) const { return key.GetHashValue(df::BatcherBucket::Default); }
+};
+}  // namespace std

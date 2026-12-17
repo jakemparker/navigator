@@ -502,12 +502,12 @@ int main(int argc, char * argv[])
     if (ImGui::GetIO().WantCaptureMouse)
       framework.MakeFrameActive();
 
-    if (touchActive)
 #if defined(OMIM_OS_MAC)
-      x *= visualScale;
+    x *= visualScale;
     y *= visualScale;
 #endif
-    framework.TouchEvent(GetTouchEvent(framework, x, y, touchMods, df::TouchEvent::TOUCH_MOVE));
+    if (touchActive)
+      framework.TouchEvent(GetTouchEvent(framework, x, y, touchMods, df::TouchEvent::TOUCH_MOVE));
   };
   glfwSetCursorPosCallback(window, [](GLFWwindow *, double x, double y) { handlers.onMouseMove(x, y); });
 
@@ -544,8 +544,9 @@ int main(int argc, char * argv[])
   { handlers.onKeyboardButton(key, scancode, action, mods); });
 
   // imGui UI
-  bool enableDebugRectRendering = false;
-  bool enableAA = false;
+  static bool enableDebugRectRendering = false;
+  static bool enableAA = false;
+  static int currentTileBackground = 0;
   auto imGuiUI = [&]()
   {
     ImGui::SetNextWindowPos(ImVec2(5, 20), ImGuiCond_Appearing);
@@ -567,6 +568,10 @@ int main(int argc, char * argv[])
       {
         DestroyDrapeEngine();
         CreateDrapeEngine(apiVersion);
+        framework.EnableDebugRectRendering(enableDebugRectRendering);
+        framework.GetDrapeEngine()->SetPosteffectEnabled(df::PostprocessRenderer::Antialiasing, enableAA);
+        framework.GetDrapeEngine()->SetTileBackgroundMode(static_cast<dp::BackgroundMode>(currentTileBackground),
+                                                          0.5f /* satelliteAreaOpacity */);
       }
     }
     if (ImGui::Checkbox("Debug rect rendering", &enableDebugRectRendering))
@@ -621,6 +626,17 @@ int main(int argc, char * argv[])
       ImGui::NewLine();
     }
 #endif
+
+    char const * tileBackgroundLabels[] = {"Default", "Satellite"};
+    if (ImGui::Combo("Tile Background", &currentTileBackground, tileBackgroundLabels,
+                     IM_ARRAYSIZE(tileBackgroundLabels)))
+    {
+      framework.GetDrapeEngine()->SetTileBackgroundMode(static_cast<dp::BackgroundMode>(currentTileBackground),
+                                                        0.5f /* satelliteAreaOpacity */);
+    }
+    ImGui::NewLine();
+    ImGui::Separator();
+    ImGui::NewLine();
 
     ImGui::End();
   };

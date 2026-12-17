@@ -5,6 +5,8 @@ set(SRC
   navigator_test.cpp
   path_text_test.cpp
   stylist_tests.cpp
+  tile_background_coverage_tests.cpp
+  tile_background_renderer_tests.cpp
   user_event_stream_tests.cpp
 )
 

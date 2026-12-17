@@ -18,6 +18,8 @@
 #include "drape/accessibility_presenter.hpp"
 #include "drape/drape_global.hpp"
 #include "drape/pointers.hpp"
+#include "drape/texture_manager.hpp"
+#include "drape/texture_types.hpp"
 #include "drape/viewport.hpp"
 
 #include "indexer/mwm_set.hpp"
@@ -33,6 +35,7 @@
 #include "geometry/any_rect2d.hpp"
 #include "geometry/point2d.hpp"
 #include "geometry/rect2d.hpp"
+#include "geometry/screenbase.hpp"
 #include "geometry/triangle2d.hpp"
 
 #include "std/target_os.hpp"
@@ -74,7 +77,8 @@ public:
            gui::TWidgetsInitInfo && info, location::TMyPositionModeChanged && myPositionModeChanged,
            bool allow3dBuildings, bool trafficEnabled, bool isolinesEnabled, bool blockTapEvents,
            bool showChoosePositionMark, std::vector<m2::TriangleD> && boundAreaTriangles, bool isRoutingActive,
-           bool isAutozoomEnabled, bool simplifiedTrafficColors, std::optional<Arrow3dCustomDecl> arrow3dCustomDecl,
+           bool isAutozoomEnabled, bool simplifiedTrafficColors, dp::BackgroundMode backgroundMode,
+           float satelliteAreaOpacity, std::optional<Arrow3dCustomDecl> arrow3dCustomDecl,
            OverlaysShowStatsCallback && overlaysShowStatsCallback,
            OnGraphicsContextInitialized && onGraphicsContextInitialized,
            dp::RenderInjectionHandler && renderInjectionHandler)
@@ -96,6 +100,8 @@ public:
       , m_isRoutingActive(isRoutingActive)
       , m_isAutozoomEnabled(isAutozoomEnabled)
       , m_simplifiedTrafficColors(simplifiedTrafficColors)
+      , m_backgroundMode(backgroundMode)
+      , m_satelliteAreaOpacity(satelliteAreaOpacity)
       , m_arrow3dCustomDecl(std::move(arrow3dCustomDecl))
       , m_overlaysShowStatsCallback(std::move(overlaysShowStatsCallback))
       , m_onGraphicsContextInitialized(std::move(onGraphicsContextInitialized))
@@ -121,6 +127,8 @@ public:
     bool m_isRoutingActive;
     bool m_isAutozoomEnabled;
     bool m_simplifiedTrafficColors;
+    dp::BackgroundMode m_backgroundMode;
+    float m_satelliteAreaOpacity;
     std::optional<Arrow3dCustomDecl> m_arrow3dCustomDecl;
     OverlaysShowStatsCallback m_overlaysShowStatsCallback;
     OnGraphicsContextInitialized m_onGraphicsContextInitialized;
@@ -272,6 +280,11 @@ public:
   location::EMyPositionMode GetMyPositionMode() const;
 
   void SetCustomArrow3d(std::optional<Arrow3dCustomDecl> arrow3dCustomDecl);
+
+  void AddTileBackgroundImage(TileKey const & tileKey, std::string const & uid, uint32_t width, uint32_t height,
+                              dp::TextureFormat format, dp::BackgroundMode mode, std::vector<uint8_t> && bytes);
+  void SetTileBackgroundData(df::TileKey const & tileKey, std::string const & imageUid, m2::RectF const & rect);
+  void SetTileBackgroundMode(dp::BackgroundMode mode, float satelliteAreaOpacity = 0.5f);
 
   dp::ApiVersion GetApiVersion() const { return m_frontend->GetApiVersion(); }
 

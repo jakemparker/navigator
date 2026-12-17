@@ -46,6 +46,18 @@ public:
 
   using Headers = ankerl::unordered_dense::map<std::string, std::string>;
 
+  // Self-contained request outcome, for callers that run requests off-thread and report back
+  // through a callback (e.g. RasterTileProvider). Mirrors upstream Organic Maps' async API types so
+  // code written against it ports unchanged; CoMaps' transport itself stays synchronous.
+  struct Result
+  {
+    bool m_success = false;
+    int m_errorCode = kNoError;
+    std::string m_urlReceived;
+    std::string m_serverResponse;
+  };
+  using CompletionHandler = std::function<void(Result)>;
+
   HttpClient() = default;
   explicit HttpClient(std::string const & url);
 

@@ -93,7 +93,7 @@ struct MapLayersButton: View {
                 if isPresentingLayers, !shouldTemporarilyHideLayers {
                     if isHorizontal {
                         HStack(spacing: 12) {
-                            ForEach(Layer.allCases.reversed()) { layer in
+                            ForEach(Layer.availableCases.reversed()) { layer in
                                 MapLayersButton.LayerToggle(layer: layer)
                                     .frame(width: optionSize, height: optionSize)
                             }
@@ -102,7 +102,7 @@ struct MapLayersButton: View {
                         .padding(.horizontal, 6)
                     } else {
                         VStack(spacing: 8) {
-                            ForEach(Layer.allCases) { layer in
+                            ForEach(Layer.availableCases) { layer in
                                 MapLayersButton.LayerToggle(layer: layer)
                                     .frame(width: optionSize, height: optionSize)
                             }
@@ -166,8 +166,8 @@ struct MapLayersButton: View {
 
     /// The extent spacing occupied by all optons
     private var layerOptionsExtent: CGFloat {
-        let count = CGFloat(Layer.allCases.count)
-        let spacing = CGFloat(max(0, Layer.allCases.count - 1)) * (isHorizontal ? 12 : 8)
+        let count = CGFloat(Layer.availableCases.count)
+        let spacing = CGFloat(max(0, Layer.availableCases.count - 1)) * (isHorizontal ? 12 : 8)
         return (count * optionSize) + spacing + 20
     }
 

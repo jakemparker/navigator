@@ -692,11 +692,12 @@ void ApplyPointFeature::ProcessPointRules(SymbolRuleProto const * symbolRule, Ca
 
 ApplyAreaFeature::ApplyAreaFeature(TileKey const & tileKey, TInsertShapeFn const & insertShape, FeatureType & f,
                                    double currentScaleGtoP, bool isBuilding, float minPosZ, float posZ,
-                                   CaptionDescription const & captions)
+                                   CaptionDescription const & captions, float areaOpacity)
   : TBase(tileKey, insertShape, f, captions)
   , m_minPosZ(minPosZ)
   , m_isBuilding(isBuilding)
   , m_currentScaleGtoP(currentScaleGtoP)
+  , m_areaOpacity(areaOpacity)
 {
   m_posZ = posZ;
 }
@@ -896,6 +897,11 @@ void ApplyAreaFeature::ProcessRule(AreaRuleProto const & areaRule, double areaDe
   params.m_tileCenter = m_tileRect.Center();
   params.m_depth = PriorityToDepth(areaRule.priority(), drule::area, areaDepth);
   params.m_color = ToDrapeColor(areaRule.color());
+  if (m_areaOpacity < 1.0f)
+  {
+    params.m_color = dp::Color(params.m_color.GetRed(), params.m_color.GetGreen(), params.m_color.GetBlue(),
+                               uint8_t(float(params.m_color.GetAlpha()) * m_areaOpacity));
+  }
   params.m_rank = m_f.GetRank();
   params.m_minPosZ = m_minPosZ;
   params.m_posZ = m_posZ;

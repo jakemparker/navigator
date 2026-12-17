@@ -175,6 +175,9 @@ private:
 
 FrontendRenderer::FrontendRenderer(Params && params)
   : BaseRenderer(ThreadsCommutator::RenderThread, params)
+  , m_tileBackgroundRenderer(new TileBackgroundRenderer(std::move(params.m_tileBackgroundReadFn),
+                                                        std::move(params.m_cancelTileBackgroundReadingFn),
+                                                        params.m_backgroundMode))
   , m_trafficRenderer(new TrafficRenderer())
   , m_transitSchemeRenderer(new TransitSchemeRenderer())
   , m_drapeApiRenderer(new DrapeApiRenderer())
@@ -1002,6 +1005,41 @@ void FrontendRenderer::AcceptMessage(ref_ptr<Message> message)
     break;
   }
 
+  case Message::Type::SetTileBackgroundMode:
+  {
+    ref_ptr<SetTileBackgroundModeMessage> msg = message;
+    m_tileBackgroundRenderer->SetBackgroundMode(m_context, msg->GetMode());
+    if (msg->NeedInvalidate())
+      InvalidateRect(m_userEventStream.GetCurrentScreen().ClipRect());
+    break;
+  }
+
+  case Message::Type::AssignTileBackgroundImage:
+  {
+    ref_ptr<AssignTileBackgroundImageMessage> msg = message;
+    // Skip the GL upload for a uid we already hold: AssignTileBackgroundImage below would only dedupe
+    // and release this freshly-acquired texture, so uploading into it is wasted bandwidth. HasImage is
+    // checked after the API test so it runs only on the GL path (non-GL already uploaded in the backend).
+    if (m_context->GetApiVersion() == dp::ApiVersion::OpenGLES3 && !m_tileBackgroundRenderer->HasImage(msg->GetUid()))
+    {
+      void * data = msg->GetBytes().data();
+      msg->GetTexturePool()->UpdateTextureData(m_context, msg->GetTextureId(), 0, 0, msg->GetWidth(), msg->GetHeight(),
+                                               make_ref(data));
+    }
+
+    m_tileBackgroundRenderer->AssignTileBackgroundImage(m_context, msg->GetTileKey(), msg->GetUid(),
+                                                        msg->GetTexturePool(), msg->GetTextureId(), msg->GetMode());
+    msg->MarkProcessed();
+    break;
+  }
+
+  case Message::Type::SetTileBackgroundData:
+  {
+    ref_ptr<SetTileBackgroundDataMessage> msg = message;
+    m_tileBackgroundRenderer->SetTileBackgroundData(m_context, msg->GetTileKey(), msg->GetImageUid(), msg->GetRect());
+    break;
+  }
+
 #if defined(OMIM_OS_DESKTOP)
   case Message::Type::NotifyGraphicsReady:
   {
@@ -1104,6 +1142,7 @@ void FrontendRenderer::UpdateContextDependentResources()
   }
 
   m_trafficRenderer->ClearContextDependentResources();
+  m_tileBackgroundRenderer->ClearContextDependentResources(m_context);
 
   if (IsValidCurrentZoom())
   {
@@ -1451,6 +1490,8 @@ void FrontendRenderer::RenderScene(ScreenBase const & modelView, bool activeFram
     m_context->ApplyFramebuffer("Static frame");
     m_viewport.Apply(m_context);
 
+    RenderTileBackgroundLayer(modelView);
+
     Render2dLayer(modelView);
     RenderUserMarksLayer(modelView, DepthLayer::UserLineLayer);
 
@@ -1547,6 +1588,14 @@ void FrontendRenderer::RenderScene(ScreenBase const & modelView, bool activeFram
   if (m_graphicsStage == GraphicsStage::WaitRendering)
     m_graphicsStage = GraphicsStage::Rendered;
 #endif
+}
+
+void FrontendRenderer::RenderTileBackgroundLayer(ScreenBase const & modelView)
+{
+  TRACE_SECTION("[drape] RenderTileBackgroundLayer");
+  DEBUG_LABEL(m_context, "Tile Background");
+  if (IsValidCurrentZoom())
+    m_tileBackgroundRenderer->Render(m_context, make_ref(m_gpuProgramManager), modelView, m_frameValues);
 }
 
 void FrontendRenderer::Render2dLayer(ScreenBase const & modelView)
@@ -2378,6 +2427,10 @@ TTilesCollection FrontendRenderer::ResolveTileKeys(ScreenBase const & screen)
 
   m_trafficRenderer->OnUpdateViewport(result, GetCurrentZoom(), tilesToDelete);
 
+  int const bgZoom = GetTileBackgroundZoom(GetCurrentZoom(), screen.isPerspective());
+  CoverageResult const bgCoverage = CalcTilesCoverage(rect, bgZoom, nullptr /* processTile */);
+  m_tileBackgroundRenderer->OnUpdateViewport(m_context, bgCoverage, base::asserted_cast<uint8_t>(bgZoom));
+
 #if defined(DRAPE_MEASURER_BENCHMARK) && defined(GENERATING_STATISTIC)
   DrapeMeasurer::Instance().StartScenePreparing();
 #endif
@@ -2415,6 +2468,7 @@ void FrontendRenderer::OnContextDestroy()
   m_routeRenderer->ClearContextDependentResources();
   m_gpsTrackRenderer->ClearRenderData();
   m_trafficRenderer->ClearContextDependentResources();
+  m_tileBackgroundRenderer->ClearContextDependentResources(m_context);
   m_drapeApiRenderer->Clear();
   m_postprocessRenderer->ClearContextDependentResources();
   m_transitSchemeRenderer->ClearContextDependentResources(nullptr /* overlayTree */);
@@ -2573,6 +2627,7 @@ void FrontendRenderer::ReleaseResources()
   m_routeRenderer.reset();
   m_buildingsFramebuffer.reset();
   m_screenQuadRenderer.reset();
+  m_tileBackgroundRenderer.reset();
   m_trafficRenderer.reset();
   m_transitSchemeRenderer.reset();
   m_postprocessRenderer.reset();
