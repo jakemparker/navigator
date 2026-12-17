@@ -40,7 +40,9 @@ permissions:
 jobs:
   ios:
     name: iOS ${{ matrix.buildType }}
-    runs-on: macos-26
+    # macos-latest, not macos-26: the macos-26 runners had no free capacity (jobs were never
+    # picked up). The Xcode step below still picks the newest stable Xcode on the image.
+    runs-on: macos-latest
     timeout-minutes: 150
     strategy:
       fail-fast: false
