@@ -892,7 +892,6 @@ public:
   // The settings UI calls this before committing and refuses to close on an enabled, malformed URL.
   static bool IsWellFormedBackgroundTilesURL(std::string const & url);
 
-
   void SetFontScaleFactor(double scaleFactor);
   double LoadFontScaleFactor();
 

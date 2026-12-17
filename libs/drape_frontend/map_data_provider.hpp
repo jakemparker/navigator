@@ -1,10 +1,10 @@
 #pragma once
 
-#include "geometry/point2d.hpp"
-#include "drape_frontend/tile_key.hpp"
-#include "storage/storage_defines.hpp"
 #include "drape/drape_global.hpp"
+#include "drape_frontend/tile_key.hpp"
+#include "geometry/point2d.hpp"
 #include "geometry/rect2d.hpp"
+#include "storage/storage_defines.hpp"
 
 #include "indexer/feature.hpp"
 #include "indexer/feature_decl.hpp"

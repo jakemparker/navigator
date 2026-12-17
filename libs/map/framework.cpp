@@ -41,9 +41,9 @@
 #include "drape_frontend/selection_shape.hpp"
 #include "drape_frontend/visual_params.hpp"
 
+#include "drape/drape_global.hpp"
 #include "drape/viewport.hpp"
 #include "drape_frontend/tile_key.hpp"
-#include "drape/drape_global.hpp"
 
 #include "descriptions/loader.hpp"
 

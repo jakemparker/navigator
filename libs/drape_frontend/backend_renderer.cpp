@@ -30,9 +30,9 @@
 #include "drape/graphics_context.hpp"
 #include "drape/graphics_context_factory.hpp"
 #include "drape/hw_texture.hpp"
-#include "shaders/program_params.hpp"
 #include "drape/support_manager.hpp"
 #include "drape/texture_manager.hpp"
+#include "shaders/program_params.hpp"
 
 #include "indexer/feature_decl.hpp"
 
