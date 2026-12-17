@@ -133,7 +133,7 @@
 /* Used for bookmark editing */
 "done" = "Gata";
 /* Prints version number in About dialog */
-"version" = "Versiunea CoMaps: %@";
+"version" = "Versiunea Navigator: %@";
 "version %@ (%@)" = "Versiunea %@ (%@)";
 "version: %@ (%@)\nmap data: %@" = "Versiunea: %@ (%@)\nDate cartografice: %@";
 /* Title for tracks category in bookmarks manager */
@@ -411,7 +411,7 @@
 /* OpenStreetMap Profile */
 "osm_profile" = "Profil OpenStreetMap";
 "osm_profile_promt" = "Creați un cont OpenStreetMap sau conectați-vă pentru a vă publica editările hărții pentru întreaga lume.";
-"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) este un proiect comunitar pentru construirea unei hărți libere și deschise. Este principala sursă de date cartografice în CoMaps și funcționează similar cu Wikipedia. Puteți adăuga sau edita locuri, iar acestea devin disponibile pentru milioane de utilizatori din întreaga lume. \nAlăturați-vă comunității și ajutați la crearea unei hărți mai bune pentru toată lumea!";
+"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) este un proiect comunitar pentru construirea unei hărți libere și deschise. Este principala sursă de date cartografice în Navigator și funcționează similar cu Wikipedia. Puteți adăuga sau edita locuri, iar acestea devin disponibile pentru milioane de utilizatori din întreaga lume. \nAlăturați-vă comunității și ajutați la crearea unei hărți mai bune pentru toată lumea!";
 "osm_profile_login" = "Conectează-te la contul OpenStreetMap";
 "osm_profile_reauthorize_promt" = "Contul OpenStreetMap a fost deconectat de la această aplicație";
 "osm_profile_reauthorize" = "Reconectează-te cu OpenStreetMap";
@@ -484,13 +484,13 @@
 /* Title for OSM note section in the editor */
 "editor_other_info" = "Notiță pentru voluntarii OpenStreetMap (opțional)";
 "editor_detailed_description_hint" = "Comentariu detaliat";
-"editor_detailed_description" = "Modificările aduse hărții, sugerate de tine, vor fi trimise comunității OpenStreetMap. Descrie orice detalii suplimentare care nu pot fi modificate în CoMaps.";
+"editor_detailed_description" = "Modificările aduse hărții, sugerate de tine, vor fi trimise comunității OpenStreetMap. Descrie orice detalii suplimentare care nu pot fi modificate în Navigator.";
 "editor_more_about_osm" = "Mai multe despre OpenStreetMap";
 "editor_operator" = "Operator";
 /* To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... */
 "operator" = "Operator: %@";
 "editor_category_unsuitable_title" = "Nu găsiți o categorie potrivită?";
-"editor_category_unsuitable_text" = "CoMaps permite adăugarea doar a unor categorii de puncte simple, ceea ce înseamnă că nu există orașe, drumuri, lacuri, contururi de clădiri, etc. Vă rugăm să adăugați astfel de categorii direct la <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Consultați <a href=\"https://www.comaps.app/support/advanced-map-editing/\">ghidul nostru</a> pentru instrucțiuni detaliate pas cu pas.";
+"editor_category_unsuitable_text" = "Navigator permite adăugarea doar a unor categorii de puncte simple, ceea ce înseamnă că nu există orașe, drumuri, lacuri, contururi de clădiri, etc. Vă rugăm să adăugați astfel de categorii direct la <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Consultați <a href=\"https://www.comaps.app/support/advanced-map-editing/\">ghidul nostru</a> pentru instrucțiuni detaliate pas cu pas.";
 "downloader_no_downloaded_maps_title" = "Nu ai descărcat nicio hartă";
 "downloader_no_downloaded_maps_message" = "Descarcă hărți pentru a căuta un loc și a naviga fără conectare la internet.";
 "current_location_unknown_error_title" = "Poziția actuală este necunoscută.";
@@ -504,7 +504,7 @@
 "location_services_disabled_on_device_2" = "2. Selectează confidențialitate și securitate";
 "location_services_disabled_on_device_3" = "3. Selectează Servicii de localizare";
 "location_services_disabled_on_device_4" = "4. Activează Servicii de localizare";
-"location_services_disabled_on_device_additional_message" = "Sau continuă să folosești CoMaps fără Locație";
+"location_services_disabled_on_device_additional_message" = "Sau continuă să folosești Navigator fără Locație";
 /* abbreviation for meters */
 "m" = "m";
 /* abbreviation for kilometers */
@@ -552,7 +552,7 @@
 "off_recent_track_background_button" = "Dezactivează";
 /* For sharing via SMS and so on */
 "sharing_call_action_look" = "Verifică";
-"recent_track_background_dialog_message" = "CoMaps folosește poziția ta geografică pentru a înregistra cel mai recent traseu urmat.";
+"recent_track_background_dialog_message" = "Navigator folosește poziția ta geografică pentru a înregistra cel mai recent traseu urmat.";
 "general_settings" = "Opțiuni generale";
 /* For the first routing */
 "accept" = "Acceptă";
@@ -781,9 +781,9 @@
 /* App tip #09 */
 "app_tip_09" = "Scopul nostru principal este să construim hărți rapide, axate pe confidențialitate și ușor de utilizat, care să vă placă.";
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
-"car_used_on_the_phone_screen" = "Acum utilizați CoMaps pe ecranul telefonului";
+"car_used_on_the_phone_screen" = "Acum utilizați Navigator pe ecranul telefonului";
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
-"car_used_on_the_car_screen" = "Acum utilizați CoMaps pe ecranul mașinii";
+"car_used_on_the_car_screen" = "Acum utilizați Navigator pe ecranul mașinii";
 /* Displayed on the phone screen. Button to display maps on the phone screen instead of a car */
 "car_continue_on_the_phone" = "Continuați în telefon";
 /* Displayed on the Android Auto or CarPlay screen. Button to display maps on the car screen instead of a phone. Must be no more than 18 symbols! */
@@ -902,7 +902,7 @@
 "custom_map_server_error_scheme" = "The URL must start with http:// or https://";
 "stars_4" = "4-star";
 "stars_2" = "2-star";
-"custom_map_server_map_series" = "This version of CoMaps is using map series %@.";
+"custom_map_server_map_series" = "This version of Navigator is using map series %@.";
 "not_set" = "Not set";
 "custom_map_server" = "Custom Map Server";
 "stars_3" = "3-star";

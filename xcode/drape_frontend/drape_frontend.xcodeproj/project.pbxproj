@@ -556,7 +556,7 @@
 				EB2B78021EEDD439002697B6 /* read_metaline_task.hpp */,
 				EB2B78011EEDD439002697B6 /* read_metaline_task.cpp */,
 				670947631BDF9BE0005014C0 /* read_mwm_task.hpp */,
-				670947641BDF9BE0005014C0 /* render_group.cpp */,
+				670947621BDF9BE0005014C0 /* read_mwm_task.cpp */,
 				670947651BDF9BE0005014C0 /* render_group.hpp */,
 				670947641BDF9BE0005014C0 /* render_group.cpp */,
 				670947671BDF9BE0005014C0 /* render_node.hpp */,

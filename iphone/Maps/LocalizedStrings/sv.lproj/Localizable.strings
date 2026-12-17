@@ -133,7 +133,7 @@
 /* Used for bookmark editing */
 "done" = "Klar";
 /* Prints version number in About dialog */
-"version" = "CoMaps-version: %@";
+"version" = "Navigator-version: %@";
 "version %@ (%@)" = "Version %@ (%@)";
 "version: %@ (%@)\nmap data: %@" = "Version: %@ (%@)\nKartdata: %@";
 /* Title for tracks category in bookmarks manager */
@@ -411,7 +411,7 @@
 /* OpenStreetMap Profile */
 "osm_profile" = "OpenStreetMap-profil";
 "osm_profile_promt" = "Skapa ett OpenStreetMap-konto eller logga in för att publicera dina kartredigeringar till hela världen.";
-"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) är ett gemensamt projekt för att skapa en fri och öppen karta. Det är den främsta källan till kartdata i CoMaps och fungerar på ungefär samma sätt som Wikipedia. Du kan lägga till eller redigera platser, som sedan blir tillgängliga för miljontals användare över hela världen.\nGå med i gemenskapen och hjälp till att skapa en bättre karta för alla!";
+"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) är ett gemensamt projekt för att skapa en fri och öppen karta. Det är den främsta källan till kartdata i Navigator och fungerar på ungefär samma sätt som Wikipedia. Du kan lägga till eller redigera platser, som sedan blir tillgängliga för miljontals användare över hela världen.\nGå med i gemenskapen och hjälp till att skapa en bättre karta för alla!";
 "osm_profile_login" = "Logga in på OpenStreetMap-konto";
 "osm_profile_reauthorize_promt" = "OpenStreetMap-kontot kopplades bort från den här appen";
 "osm_profile_reauthorize" = "Återanslut till OpenStreetMap";
@@ -484,13 +484,13 @@
 /* Title for OSM note section in the editor */
 "editor_other_info" = "Meddelande till OpenStreetMap-volontärer (valfritt)";
 "editor_detailed_description_hint" = "Detaljerad kommentar";
-"editor_detailed_description" = "Dina föreslagna kartändringar skickas till OpenStreetMap-gemenskapen. Beskriv detaljer som inte kan redigeras i CoMaps.";
+"editor_detailed_description" = "Dina föreslagna kartändringar skickas till OpenStreetMap-gemenskapen. Beskriv detaljer som inte kan redigeras i Navigator.";
 "editor_more_about_osm" = "Mer om OpenStreetMap";
 "editor_operator" = "Operatör";
 /* To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... */
 "operator" = "Operatör: %@";
 "editor_category_unsuitable_title" = "Hittar du ingen lämplig kategori?";
-"editor_category_unsuitable_text" = "I CoMaps kan du bara lägga till enkla punktobjekt, inte städer, vägar, sjöar, byggnadskonturer och liknande. Lägg till sådana objekt direkt på <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. I vår <a href=\"https://www.comaps.app/support/advanced-map-editing/\">guide</a> finns detaljerade steg-för-steg-instruktioner.";
+"editor_category_unsuitable_text" = "I Navigator kan du bara lägga till enkla punktobjekt, inte städer, vägar, sjöar, byggnadskonturer och liknande. Lägg till sådana objekt direkt på <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. I vår <a href=\"https://www.comaps.app/support/advanced-map-editing/\">guide</a> finns detaljerade steg-för-steg-instruktioner.";
 "downloader_no_downloaded_maps_title" = "Du har inte laddat ner några kartor";
 "downloader_no_downloaded_maps_message" = "Ladda ner kartor för att söka och navigera offline";
 "current_location_unknown_error_title" = "Din nuvarande position är okänd";
@@ -504,7 +504,7 @@
 "location_services_disabled_on_device_2" = "2. Välj Sekretess";
 "location_services_disabled_on_device_3" = "3. Välj Platstjänster";
 "location_services_disabled_on_device_4" = "4. Aktivera platstjänster";
-"location_services_disabled_on_device_additional_message" = "Eller fortsätt använda CoMaps utan platsinformation";
+"location_services_disabled_on_device_additional_message" = "Eller fortsätt använda Navigator utan platsinformation";
 /* abbreviation for meters */
 "m" = "m";
 /* abbreviation for kilometers */
@@ -552,7 +552,7 @@
 "off_recent_track_background_button" = "Avaktivera";
 /* For sharing via SMS and so on */
 "sharing_call_action_look" = "Kolla in";
-"recent_track_background_dialog_message" = "CoMaps använder din position i bakgrunden för att spela in spåret från din senaste färd.";
+"recent_track_background_dialog_message" = "Navigator använder din position i bakgrunden för att spela in spåret från din senaste färd.";
 "general_settings" = "Allmänna inställningar";
 /* For the first routing */
 "accept" = "Acceptera";
@@ -781,9 +781,9 @@
 /* App tip #09 */
 "app_tip_09" = "Vårt huvudmål är att bygga snabba, integritetsfokuserade, lättanvända kartor som du kommer att älska.";
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
-"car_used_on_the_phone_screen" = "Du använder nu CoMaps på telefonens skärm";
+"car_used_on_the_phone_screen" = "Du använder nu Navigator på telefonens skärm";
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
-"car_used_on_the_car_screen" = "Du använder nu CoMaps på bilskärmen";
+"car_used_on_the_car_screen" = "Du använder nu Navigator på bilskärmen";
 /* Displayed on the phone screen. Button to display maps on the phone screen instead of a car */
 "car_continue_on_the_phone" = "Fortsätt i telefonen";
 /* Displayed on the Android Auto or CarPlay screen. Button to display maps on the car screen instead of a phone. Must be no more than 18 symbols! */
@@ -808,7 +808,7 @@
 /* Title for the "iCloud Is Disabled" alert. */
 "icloud_disabled_title" = "iCloud är inaktiverat";
 /* Message for the "iCloud is Disabled" alert. */
-"icloud_disabled_message" = "Aktivera iCloud för CoMaps i inställningarna för ditt Apple-konto för att använda den här funktionen.";
+"icloud_disabled_message" = "Aktivera iCloud för Navigator i inställningarna för ditt Apple-konto för att använda den här funktionen.";
 /* Title for the "Enable iCloud Synchronization" alert's "Enable" action button. */
 "enable" = "Aktivera";
 /* Title for the "Enable iCloud Synchronization" alert's "Backup" action button. */
@@ -902,7 +902,7 @@
 "custom_map_server_error_scheme" = "Webbadressen måste börja med http:// eller https://";
 "stars_4" = "4-stjärnigt";
 "stars_2" = "2-stjärnigt";
-"custom_map_server_map_series" = "Den här versionen av CoMaps använder kartserien %@.";
+"custom_map_server_map_series" = "Den här versionen av Navigator använder kartserien %@.";
 "not_set" = "Inte angivet";
 "custom_map_server" = "Anpassad kartserver";
 "stars_3" = "3-stjärnigt";

@@ -133,7 +133,7 @@
 /* Used for bookmark editing */
 "done" = "تم";
 /* Prints version number in About dialog */
-"version" = "إصدار CoMaps: %@";
+"version" = "إصدار Navigator: %@";
 "version %@ (%@)" = "الإصدار %@ (%@)";
 "version: %@ (%@)\nmap data: %@" = "الإصدار: %@ (%@)\nبيانات الخريطة: %@";
 /* Title for tracks category in bookmarks manager */
@@ -411,7 +411,7 @@
 /* OpenStreetMap Profile */
 "osm_profile" = "ملف الشخصي على خريطة الشارع المفتوحة";
 "osm_profile_promt" = "أنشئ حساباً على OpenStreetMap أو سجّل الدخول لنشر تعديلاتك على الخريطة للعالم.";
-"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) هو مشروع مجتمعي لبناء خريطة مجانية ومفتوحة. إنه المصدر الرئيسي لبيانات الخرائط في CoMaps ويعمل على غرار ويكيبيديا. يمكنك إضافة الأماكن أو تعديلها وتصبح متاحة لملايين المستخدمين في جميع أنحاء العالم.\nنضم إلى المجتمع وساعد في إنشاء خريطة أفضل للجميع!";
+"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) هو مشروع مجتمعي لبناء خريطة مجانية ومفتوحة. إنه المصدر الرئيسي لبيانات الخرائط في Navigator ويعمل على غرار ويكيبيديا. يمكنك إضافة الأماكن أو تعديلها وتصبح متاحة لملايين المستخدمين في جميع أنحاء العالم.\nنضم إلى المجتمع وساعد في إنشاء خريطة أفضل للجميع!";
 "osm_profile_login" = "تسجيل الدخول إلى حساب OpenStreetMap";
 "osm_profile_reauthorize_promt" = "تم فصل حساب OpenStreetMap عن هذا التطبيق";
 "osm_profile_reauthorize" = "إعادة الاتصال بـ OpenStreetMap";
@@ -484,7 +484,7 @@
 /* Title for OSM note section in the editor */
 "editor_other_info" = "ملاحظة لمتطوعي OpenStreetMap (اختياري)";
 "editor_detailed_description_hint" = "تعليق مفصّل";
-"editor_detailed_description" = "سيتم إرسال التغييرات التي اقترحتها إلى مجتمع خريطة الشارع المفتوحة. اذكر التفاصيل التي لا يمكن تحريرها في CoMaps";
+"editor_detailed_description" = "سيتم إرسال التغييرات التي اقترحتها إلى مجتمع خريطة الشارع المفتوحة. اذكر التفاصيل التي لا يمكن تحريرها في Navigator";
 "editor_more_about_osm" = "المزيد عن خريطة الشارع المفتوحة";
 "editor_operator" = "المشغل";
 /* To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... */
@@ -504,7 +504,7 @@
 "location_services_disabled_on_device_2" = "2. حدد الخصوصية";
 "location_services_disabled_on_device_3" = "3. حدد خدمات الموقع";
 "location_services_disabled_on_device_4" = "4. قم بتشغيل خدمات الموقع";
-"location_services_disabled_on_device_additional_message" = "أو استمر في استخدام CoMaps بدون الموقع";
+"location_services_disabled_on_device_additional_message" = "أو استمر في استخدام Navigator بدون الموقع";
 /* abbreviation for meters */
 "m" = "متر";
 /* abbreviation for kilometers */
@@ -552,7 +552,7 @@
 "off_recent_track_background_button" = "تعطيل";
 /* For sharing via SMS and so on */
 "sharing_call_action_look" = "اتطلع على";
-"recent_track_background_dialog_message" = "يستخدم CoMaps موقعك الجغرافي في الخلفية لتسجيل مسار سفرك الأخير.";
+"recent_track_background_dialog_message" = "يستخدم Navigator موقعك الجغرافي في الخلفية لتسجيل مسار سفرك الأخير.";
 "general_settings" = "الإعدادات العامة";
 /* For the first routing */
 "accept" = "اقبل";
@@ -781,9 +781,9 @@
 /* App tip #09 */
 "app_tip_09" = "هدفنا الرئيسي هو بناء خرائط سريعة، تركز على الخصوصية وسهلة الاستخدام ستنال إعجابكم.";
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
-"car_used_on_the_phone_screen" = "أنت الآن تستخدم CoMaps على شاشة الهاتف";
+"car_used_on_the_phone_screen" = "أنت الآن تستخدم Navigator على شاشة الهاتف";
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
-"car_used_on_the_car_screen" = "أنت الآن تستخدم CoMaps على شاشة السيارة";
+"car_used_on_the_car_screen" = "أنت الآن تستخدم Navigator على شاشة السيارة";
 /* Displayed on the phone screen. Button to display maps on the phone screen instead of a car */
 "car_continue_on_the_phone" = "تواصل على الهاتف";
 /* Displayed on the Android Auto or CarPlay screen. Button to display maps on the car screen instead of a phone. Must be no more than 18 symbols! */
@@ -902,7 +902,7 @@
 "custom_map_server_error_scheme" = "The URL must start with http:// or https://";
 "stars_4" = "اربع نجوم";
 "stars_2" = "نجمتان";
-"custom_map_server_map_series" = "This version of CoMaps is using map series %@.";
+"custom_map_server_map_series" = "This version of Navigator is using map series %@.";
 "not_set" = "Not set";
 "custom_map_server" = "Custom Map Server";
 "stars_3" = "ثلاث نجوم";

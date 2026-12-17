@@ -133,7 +133,7 @@
 /* Used for bookmark editing */
 "done" = "Готово";
 /* Prints version number in About dialog */
-"version" = "Версия на CoMaps: %@";
+"version" = "Версия на Navigator: %@";
 "version %@ (%@)" = "Версия %@ (%@)";
 "version: %@ (%@)\nmap data: %@" = "Версия: %@ (%@)\nКартографски данни: %@";
 /* Title for tracks category in bookmarks manager */
@@ -411,7 +411,7 @@
 /* OpenStreetMap Profile */
 "osm_profile" = "Профил в OpenStreetMap";
 "osm_profile_promt" = "Създайте акаунт в OpenStreetMap или влезте в него, за да публикувате своите редакции на картата в света.";
-"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) е общностен проект за създаване на безплатна и отворена карта. Той е основният източник на картографски данни в CoMaps и работи подобно на Wikipedia. Можете да добавяте или редактирате места и те стават достъпни за милиони потребители по целия свят. \nПрисъединете се към общността и помогнете за създаването на по-добра карта за всички!";
+"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) е общностен проект за създаване на безплатна и отворена карта. Той е основният източник на картографски данни в Navigator и работи подобно на Wikipedia. Можете да добавяте или редактирате места и те стават достъпни за милиони потребители по целия свят. \nПрисъединете се към общността и помогнете за създаването на по-добра карта за всички!";
 "osm_profile_login" = "Влизане в акаунт в OpenStreetMap";
 "osm_profile_reauthorize_promt" = "Акаунтът в OpenStreetMap е прекъснат от това приложение";
 "osm_profile_reauthorize" = "Свързване отново с OpenStreetMap";
@@ -484,13 +484,13 @@
 /* Title for OSM note section in the editor */
 "editor_other_info" = "Забележка към доброволците на OpenStreetMap (по избор)";
 "editor_detailed_description_hint" = "Подробен коментар";
-"editor_detailed_description" = "Предложените от вас промени по картата ще бъдат изпратени до общността на OpenStreetMap. Опишете всички допълнителни подробности, които не могат да бъдат въведени в CoMaps.";
+"editor_detailed_description" = "Предложените от вас промени по картата ще бъдат изпратени до общността на OpenStreetMap. Опишете всички допълнителни подробности, които не могат да бъдат въведени в Navigator.";
 "editor_more_about_osm" = "Повече за OpenStreetMap";
 "editor_operator" = "Оператор";
 /* To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... */
 "operator" = "Оператор: %@";
 "editor_category_unsuitable_title" = "Не можете да намерите подходяща категория?";
-"editor_category_unsuitable_text" = "CoMaps позволява да се добавят само прости категории точки, т.е. без градове, пътища, езера, очертания на сгради и т.н. Моля, добавяйте такива категории директно в <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Вижте нашето <a href=\"https://www.comaps.app/support/advanced-map-editing/\">ръководство</a> за подробни инструкции стъпка по стъпка.";
+"editor_category_unsuitable_text" = "Navigator позволява да се добавят само прости категории точки, т.е. без градове, пътища, езера, очертания на сгради и т.н. Моля, добавяйте такива категории директно в <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Вижте нашето <a href=\"https://www.comaps.app/support/advanced-map-editing/\">ръководство</a> за подробни инструкции стъпка по стъпка.";
 "downloader_no_downloaded_maps_title" = "Не сте изтеглили никакви карти";
 "downloader_no_downloaded_maps_message" = "Изтеглете картите, от които се нуждаете, за да намирате места и да навигирате без интернет.";
 "current_location_unknown_error_title" = "Настоящото местоположение е неизвестно.";
@@ -504,7 +504,7 @@
 "location_services_disabled_on_device_2" = "2. Изберете Privacy";
 "location_services_disabled_on_device_3" = "3. Изберете Услуги за местоположение";
 "location_services_disabled_on_device_4" = "4. Включете услугите за местоположение";
-"location_services_disabled_on_device_additional_message" = "Или продължете да използвате CoMaps без местоположение";
+"location_services_disabled_on_device_additional_message" = "Или продължете да използвате Navigator без местоположение";
 /* abbreviation for meters */
 "m" = "м";
 /* abbreviation for kilometers */
@@ -552,7 +552,7 @@
 "off_recent_track_background_button" = "Деактивиране";
 /* For sharing via SMS and so on */
 "sharing_call_action_look" = "Виж";
-"recent_track_background_dialog_message" = "CoMaps използва геопозицията ви във фонов режим за записване на последния ви маршрут.";
+"recent_track_background_dialog_message" = "Navigator използва геопозицията ви във фонов режим за записване на последния ви маршрут.";
 "general_settings" = "Общи настройки";
 /* For the first routing */
 "accept" = "Приемане";
@@ -781,9 +781,9 @@
 /* App tip #09 */
 "app_tip_09" = "Нашата основна цел е да създаваме бързи, фокусирани върху поверителността, лесни за използване карти, които ще харесате.";
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
-"car_used_on_the_phone_screen" = "Вече използвате CoMaps на екрана на телефона";
+"car_used_on_the_phone_screen" = "Вече използвате Navigator на екрана на телефона";
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
-"car_used_on_the_car_screen" = "Вече използвате CoMaps на екрана на автомобила";
+"car_used_on_the_car_screen" = "Вече използвате Navigator на екрана на автомобила";
 /* Displayed on the phone screen. Button to display maps on the phone screen instead of a car */
 "car_continue_on_the_phone" = "Продължете в телефона";
 /* Displayed on the Android Auto or CarPlay screen. Button to display maps on the car screen instead of a phone. Must be no more than 18 symbols! */
@@ -902,7 +902,7 @@
 "custom_map_server_error_scheme" = "The URL must start with http:// or https://";
 "stars_4" = "4-star";
 "stars_2" = "2-star";
-"custom_map_server_map_series" = "This version of CoMaps is using map series %@.";
+"custom_map_server_map_series" = "This version of Navigator is using map series %@.";
 "not_set" = "Not set";
 "custom_map_server" = "Custom Map Server";
 "stars_3" = "3-star";

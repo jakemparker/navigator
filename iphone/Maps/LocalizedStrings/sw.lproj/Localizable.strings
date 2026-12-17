@@ -133,7 +133,7 @@
 /* Used for bookmark editing */
 "done" = "Done";
 /* Prints version number in About dialog */
-"version" = "Toleo la CoMaps: %@";
+"version" = "Toleo la Navigator: %@";
 "version %@ (%@)" = "Toleo la %@ (%@)";
 "version: %@ (%@)\nmap data: %@" = "Toleo: %@ (%@)\nData ya Ramani: %@";
 /* Title for tracks category in bookmarks manager */
@@ -411,7 +411,7 @@
 /* OpenStreetMap Profile */
 "osm_profile" = "OpenStreetMap profile";
 "osm_profile_promt" = "Fungua akaunti ya OpenStreetMap au ingia ili kuchapisha mabadiliko yako ya ramani kwa ulimwengu.";
-"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) ni mradi wa jumuiya wa kujenga ramani isiyolipishwa na iliyo wazi. Ndiyo chanzo kikuu cha data ya ramani katika CoMaps na inafanya kazi sawa na Wikipedia. Unaweza kuongeza au kubadilisha maeneo na yanapatikana kwa mamilioni ya watumiaji kote Ulimwenguni. \nJiunge na jumuiya na usaidie kutengeneza ramani bora kwa kila mtu!";
+"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) ni mradi wa jumuiya wa kujenga ramani isiyolipishwa na iliyo wazi. Ndiyo chanzo kikuu cha data ya ramani katika Navigator na inafanya kazi sawa na Wikipedia. Unaweza kuongeza au kubadilisha maeneo na yanapatikana kwa mamilioni ya watumiaji kote Ulimwenguni. \nJiunge na jumuiya na usaidie kutengeneza ramani bora kwa kila mtu!";
 "osm_profile_login" = "Ingia kwenye akaunti ya OpenStreetMap";
 "osm_profile_reauthorize_promt" = "Akaunti ya OpenStreetMap imekatwa kutoka kwa programu hii";
 "osm_profile_reauthorize" = "Unganisha tena na OpenStreetMap";
@@ -484,13 +484,13 @@
 /* Title for OSM note section in the editor */
 "editor_other_info" = "Kumbuka kwa wanaojitolea wa OpenStreetMap (si lazima)";
 "editor_detailed_description_hint" = "Detailed comment";
-"editor_detailed_description" = "Your suggested map changes will be sent to the OpenStreetMap community. Please describe any additional details that cannot be edited in CoMaps.";
+"editor_detailed_description" = "Your suggested map changes will be sent to the OpenStreetMap community. Please describe any additional details that cannot be edited in Navigator.";
 "editor_more_about_osm" = "More about OpenStreetMap";
 "editor_operator" = "Mwendeshaji";
 /* To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... */
 "operator" = "Mwendeshaji: %@";
 "editor_category_unsuitable_title" = "Je, huwezi kupata aina inayofaa?";
-"editor_category_unsuitable_text" = "CoMaps huruhusu kuongeza kategoria rahisi pekee, hiyo inamaanisha hakuna miji, barabara, maziwa, muhtasari wa majengo, n.k. Tafadhali ongeza kategoria kama hizo moja kwa moja kwenye <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Angalia <a href=\"https://www.comaps.app/support/advanced-map-editing/\">mwongozo wetu</a> kwa maagizo ya kina ya hatua kwa hatua.";
+"editor_category_unsuitable_text" = "Navigator huruhusu kuongeza kategoria rahisi pekee, hiyo inamaanisha hakuna miji, barabara, maziwa, muhtasari wa majengo, n.k. Tafadhali ongeza kategoria kama hizo moja kwa moja kwenye <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Angalia <a href=\"https://www.comaps.app/support/advanced-map-editing/\">mwongozo wetu</a> kwa maagizo ya kina ya hatua kwa hatua.";
 "downloader_no_downloaded_maps_title" = "You haven't downloaded any maps";
 "downloader_no_downloaded_maps_message" = "Download maps to search and navigate offline.";
 "current_location_unknown_error_title" = "Current location is unknown.";
@@ -504,7 +504,7 @@
 "location_services_disabled_on_device_2" = "2. Chagua Faragha";
 "location_services_disabled_on_device_3" = "3. Chagua Huduma za Mahali";
 "location_services_disabled_on_device_4" = "4. Washa Huduma za Mahali";
-"location_services_disabled_on_device_additional_message" = "Au endelea kutumia CoMaps bila Mahali";
+"location_services_disabled_on_device_additional_message" = "Au endelea kutumia Navigator bila Mahali";
 /* abbreviation for meters */
 "m" = "m";
 /* abbreviation for kilometers */
@@ -552,7 +552,7 @@
 "off_recent_track_background_button" = "Disable";
 /* For sharing via SMS and so on */
 "sharing_call_action_look" = "Check out";
-"recent_track_background_dialog_message" = "CoMaps uses your location in the background to record your recently travelled route.";
+"recent_track_background_dialog_message" = "Navigator uses your location in the background to record your recently travelled route.";
 "general_settings" = "General settings";
 /* For the first routing */
 "accept" = "Accept";
@@ -781,7 +781,7 @@
 /* App tip #09 */
 "app_tip_09" = "Lengo letu kuu ni kujenga ramani za haraka, zinazozingatia faragha, na rahisi kutumia ambazo utapenda.";
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
-"car_used_on_the_phone_screen" = "Sasa unatumia CoMaps kwenye skrini ya simu";
+"car_used_on_the_phone_screen" = "Sasa unatumia Navigator kwenye skrini ya simu";
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
 "car_used_on_the_car_screen" = "Sasa unatumia ramani za kikaboni kwenye skrini ya gari";
 /* Displayed on the phone screen. Button to display maps on the phone screen instead of a car */
@@ -902,7 +902,7 @@
 "custom_map_server_error_scheme" = "The URL must start with http:// or https://";
 "stars_4" = "4-star";
 "stars_2" = "2-star";
-"custom_map_server_map_series" = "This version of CoMaps is using map series %@.";
+"custom_map_server_map_series" = "This version of Navigator is using map series %@.";
 "not_set" = "Not set";
 "custom_map_server" = "Custom Map Server";
 "stars_3" = "3-star";

@@ -133,7 +133,7 @@
 /* Used for bookmark editing */
 "done" = "Farite";
 /* Prints version number in About dialog */
-"version" = "CoMaps version: %@";
+"version" = "Navigator version: %@";
 "version %@ (%@)" = "Version %@ (%@)";
 "version: %@ (%@)\nmap data: %@" = "Versio: %@ (%@)\nMapdatumoj: %@";
 /* Title for tracks category in bookmarks manager */
@@ -411,7 +411,7 @@
 /* OpenStreetMap Profile */
 "osm_profile" = "OpenStreetMap-profilo";
 "osm_profile_promt" = "Kreu OpenStreetMap-konton aŭ ensalutu por publikigi viajn mapŝanĝojn al la mondo.";
-"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) estas komunuma projekto por krei liberan kaj malfermitan mapon. Tiu estas Ĝi estas la ĉefa fonto de mapdatumoj en CoMaps kaj funkcias simile al Vikipedio. Vi povas aldoni aŭ redakti lokojn, kaj ili fariĝas haveblaj al milionoj da uzantoj tra la tuta mondo.\nAliĝu al la komunumo kaj helpu krei pli bonan mapon por ĉiuj!";
+"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) estas komunuma projekto por krei liberan kaj malfermitan mapon. Tiu estas Ĝi estas la ĉefa fonto de mapdatumoj en Navigator kaj funkcias simile al Vikipedio. Vi povas aldoni aŭ redakti lokojn, kaj ili fariĝas haveblaj al milionoj da uzantoj tra la tuta mondo.\nAliĝu al la komunumo kaj helpu krei pli bonan mapon por ĉiuj!";
 "osm_profile_login" = "Ensaluti ĉe OpenStreetMap";
 "osm_profile_reauthorize_promt" = "La OpenStreetMap-konto malkonektiĝis de ĉi tiu apo";
 "osm_profile_reauthorize" = "Rekonekti kun OpenStreetMap";
@@ -484,13 +484,13 @@
 /* Title for OSM note section in the editor */
 "editor_other_info" = "Noto al OpenStreetMap-volontuloj (nedeviga)";
 "editor_detailed_description_hint" = "Detala komento";
-"editor_detailed_description" = "Viaj proponitaj mapŝanĝoj estos senditaj al la OpenStreetMap-komunumo. Bonvolu priskribi iujn ajn aldonajn detalojn, kiuj ne estas redakteblaj en CoMaps.";
+"editor_detailed_description" = "Viaj proponitaj mapŝanĝoj estos senditaj al la OpenStreetMap-komunumo. Bonvolu priskribi iujn ajn aldonajn detalojn, kiuj ne estas redakteblaj en Navigator.";
 "editor_more_about_osm" = "Pli pri OpenStreetMap";
 "editor_operator" = "Funkciiganto";
 /* To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... */
 "operator" = "Funkciiganto: %@";
 "editor_category_unsuitable_title" = "Ĉu vi ne trovas taŭgan kategorion?";
-"editor_category_unsuitable_text" = "CoMaps nur povas aldoni simplajn lokojn, kaj ne urbojn, vojojn, lagojn, formojn de konstruaĵoj, ktp. Bonvolu aldoni tiajn aĵojn senpere al <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Vidu nian <a href=\"https://www.comaps.app/support/advanced-map-editing/\">gvidilon</a> por pli da instrukcioj.";
+"editor_category_unsuitable_text" = "Navigator nur povas aldoni simplajn lokojn, kaj ne urbojn, vojojn, lagojn, formojn de konstruaĵoj, ktp. Bonvolu aldoni tiajn aĵojn senpere al <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Vidu nian <a href=\"https://www.comaps.app/support/advanced-map-editing/\">gvidilon</a> por pli da instrukcioj.";
 "downloader_no_downloaded_maps_title" = "Vi havas neniujn elŝutitajn mapojn";
 "downloader_no_downloaded_maps_message" = "Elŝutu mapojn por serĉi kaj navigi senrete.";
 "current_location_unknown_error_title" = "Nuna loko estas nekonata.";
@@ -504,7 +504,7 @@
 "location_services_disabled_on_device_2" = "2. Elektu Privateco";
 "location_services_disabled_on_device_3" = "3. Elektu Lokservoj";
 "location_services_disabled_on_device_4" = "4. Enŝaltu lokservojn";
-"location_services_disabled_on_device_additional_message" = "Aŭ daŭre uzu CoMaps sen loko";
+"location_services_disabled_on_device_additional_message" = "Aŭ daŭre uzu Navigator sen loko";
 /* abbreviation for meters */
 "m" = "m";
 /* abbreviation for kilometers */
@@ -552,7 +552,7 @@
 "off_recent_track_background_button" = "Malŝalti";
 /* For sharing via SMS and so on */
 "sharing_call_action_look" = "Rigardu";
-"recent_track_background_dialog_message" = "CoMaps uzas vian lokon en la fono por registri vian lastatempe trairitan itineron.";
+"recent_track_background_dialog_message" = "Navigator uzas vian lokon en la fono por registri vian lastatempe trairitan itineron.";
 "general_settings" = "Ĝeneralaj agordoj";
 /* For the first routing */
 "accept" = "Akcepti";
@@ -781,9 +781,9 @@
 /* App tip #09 */
 "app_tip_09" = "Nia ĉefa celo estas krei rapidajn, privatec-orientitajn, facile uzeblajn mapojn, kiujn vi amos.";
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
-"car_used_on_the_phone_screen" = "Vi nun uzas CoMaps sur la telefonekrano";
+"car_used_on_the_phone_screen" = "Vi nun uzas Navigator sur la telefonekrano";
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
-"car_used_on_the_car_screen" = "Vi nun uzas CoMaps sur la aŭtoekrano";
+"car_used_on_the_car_screen" = "Vi nun uzas Navigator sur la aŭtoekrano";
 /* Displayed on the phone screen. Button to display maps on the phone screen instead of a car */
 "car_continue_on_the_phone" = "Daŭrigi ĉe la telefono";
 /* Displayed on the Android Auto or CarPlay screen. Button to display maps on the car screen instead of a phone. Must be no more than 18 symbols! */
@@ -808,7 +808,7 @@
 /* Title for the "iCloud Is Disabled" alert. */
 "icloud_disabled_title" = "iCloud estas malŝaltita";
 /* Message for the "iCloud is Disabled" alert. */
-"icloud_disabled_message" = "Bonvolu ŝalti iCloud por CoMaps en la agordoj de via Apple-konto por uzi ĉi tiun funkcion.";
+"icloud_disabled_message" = "Bonvolu ŝalti iCloud por Navigator en la agordoj de via Apple-konto por uzi ĉi tiun funkcion.";
 /* Title for the "Enable iCloud Synchronization" alert's "Enable" action button. */
 "enable" = "Ŝaltu";
 /* Title for the "Enable iCloud Synchronization" alert's "Backup" action button. */
@@ -902,7 +902,7 @@
 "custom_map_server_error_scheme" = "La URL devas komenciĝi per http:// aŭ https://";
 "stars_4" = "4-stela";
 "stars_2" = "2-stela";
-"custom_map_server_map_series" = "Ĉi tio versio de CoMaps uzas mapserion %@.";
+"custom_map_server_map_series" = "Ĉi tio versio de Navigator uzas mapserion %@.";
 "not_set" = "Ne agordita";
 "custom_map_server" = "Agordebla mapservilo";
 "stars_3" = "3-stela";
