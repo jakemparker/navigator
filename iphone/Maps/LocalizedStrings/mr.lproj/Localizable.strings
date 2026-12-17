@@ -910,3 +910,24 @@
 "custom_map_server_message" = "Override the default map download server used for map downloads. Leave empty to use the default CoMaps map server.";
 "category_picnic" = "Picnic Table";
 "category_shelter" = "Shelter";
+
+/* Settings: title of the satellite imagery (custom raster tiles) screen */
+"pref_bg_tiles_title" = "उपग्रह प्रतिमा";
+/* Settings «Satellite Imagery»: title of the tile server URL input field */
+"pref_bg_tiles_url_title" = "सर्व्हर URL";
+/* Settings «Satellite Imagery»: shown under the Server URL field when its value is malformed */
+"pref_bg_tiles_url_error" = "{z}/{x}/{y} असलेली वैध URL प्रविष्ट करा";
+/* Settings «Satellite Imagery»: title of the on-disk tile cache size limit (in megabytes) */
+"pref_bg_tiles_size_title" = "कॅशे आकार (MB)";
+/* Settings «Satellite Imagery»: opacity of vector area objects drawn over the imagery */
+"pref_bg_tiles_opacity_title" = "क्षेत्र वस्तूंची अपारदर्शकता";
+/* Settings «Satellite Imagery»: legal note that the user is responsible for the custom tile source they configure */
+"pref_bg_tiles_disclaimer" = "सानुकूल टाइल स्रोत आपण पुरवता. केवळ ज्या सेवांमध्ये प्रवेशाची परवानगी आपल्याला आहे त्याच वापरा. श्रेय, परवाना अटी, API की, कोटा आणि वापर मर्यादांसाठी आपण जबाबदार आहात.";
+/* Map layers menu: toggle button for the satellite imagery layer */
+"button_layer_satellite" = "उपग्रह";
+/* Settings «Satellite Imagery»: footer under the Server URL field */
+"pref_bg_tiles_url_hint" = "Enter an XYZ tile server address that includes {z}, {x}, and {y}, for example https://example.com/{z}/{x}/{y}.jpg";
+/* Settings «Satellite Imagery»: toggle that shows the imagery on the map */
+"pref_bg_tiles_show" = "Show on map";
+/* Settings «Satellite Imagery»: explains the area objects opacity slider */
+"pref_bg_tiles_opacity_hint" = "Controls how strongly parks, water, and other filled areas are drawn over the imagery. 0% hides them.";

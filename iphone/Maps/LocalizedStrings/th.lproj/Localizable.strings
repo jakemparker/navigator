@@ -910,3 +910,24 @@
 "custom_map_server_message" = "Override the default map download server used for map downloads. Leave empty to use the default CoMaps map server.";
 "category_picnic" = "Picnic Table";
 "category_shelter" = "Shelter";
+
+/* Settings: title of the satellite imagery (custom raster tiles) screen */
+"pref_bg_tiles_title" = "ภาพถ่ายดาวเทียม";
+/* Settings «Satellite Imagery»: title of the tile server URL input field */
+"pref_bg_tiles_url_title" = "URL ของเซิร์ฟเวอร์";
+/* Settings «Satellite Imagery»: shown under the Server URL field when its value is malformed */
+"pref_bg_tiles_url_error" = "ป้อน URL ที่ถูกต้องซึ่งมี {z}/{x}/{y}";
+/* Settings «Satellite Imagery»: title of the on-disk tile cache size limit (in megabytes) */
+"pref_bg_tiles_size_title" = "ขนาดแคช (MB)";
+/* Settings «Satellite Imagery»: opacity of vector area objects drawn over the imagery */
+"pref_bg_tiles_opacity_title" = "ความทึบของวัตถุพื้นที่";
+/* Settings «Satellite Imagery»: legal note that the user is responsible for the custom tile source they configure */
+"pref_bg_tiles_disclaimer" = "แหล่งไทล์ที่กำหนดเองนั้นคุณเป็นผู้จัดหาเอง ใช้เฉพาะบริการที่คุณได้รับอนุญาตให้เข้าถึงเท่านั้น คุณเป็นผู้รับผิดชอบการระบุแหล่งที่มา เงื่อนไขสัญญาอนุญาต คีย์ API โควตา และขีดจำกัดการใช้งาน";
+/* Map layers menu: toggle button for the satellite imagery layer */
+"button_layer_satellite" = "ดาวเทียม";
+/* Settings «Satellite Imagery»: footer under the Server URL field */
+"pref_bg_tiles_url_hint" = "Enter an XYZ tile server address that includes {z}, {x}, and {y}, for example https://example.com/{z}/{x}/{y}.jpg";
+/* Settings «Satellite Imagery»: toggle that shows the imagery on the map */
+"pref_bg_tiles_show" = "Show on map";
+/* Settings «Satellite Imagery»: explains the area objects opacity slider */
+"pref_bg_tiles_opacity_hint" = "Controls how strongly parks, water, and other filled areas are drawn over the imagery. 0% hides them.";

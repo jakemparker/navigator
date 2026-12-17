@@ -910,3 +910,24 @@
 "custom_map_server_message" = "Sobreescriu el servidor de descàrrega de mapes per defecte. Deixeu en blanc per a emprar el servidor de mapes per defecte de CoMaps.";
 "category_picnic" = "Taula de pícnic";
 "category_shelter" = "Refugi";
+
+/* Settings: title of the satellite imagery (custom raster tiles) screen */
+"pref_bg_tiles_title" = "Imatges per satèl·lit";
+/* Settings «Satellite Imagery»: title of the tile server URL input field */
+"pref_bg_tiles_url_title" = "URL del servidor";
+/* Settings «Satellite Imagery»: shown under the Server URL field when its value is malformed */
+"pref_bg_tiles_url_error" = "Introduïu un URL vàlid amb {z}/{x}/{y}";
+/* Settings «Satellite Imagery»: title of the on-disk tile cache size limit (in megabytes) */
+"pref_bg_tiles_size_title" = "Mida de la memòria cau (MB)";
+/* Settings «Satellite Imagery»: opacity of vector area objects drawn over the imagery */
+"pref_bg_tiles_opacity_title" = "Opacitat dels objectes d'àrea";
+/* Settings «Satellite Imagery»: legal note that the user is responsible for the custom tile source they configure */
+"pref_bg_tiles_disclaimer" = "Les fonts de tessel·les personalitzades les proporcioneu vosaltres. Utilitzeu només serveis als quals tingueu permís d'accés. Sou responsables de l'atribució, els termes de la llicència, les claus API, les quotes i els límits d'ús.";
+/* Map layers menu: toggle button for the satellite imagery layer */
+"button_layer_satellite" = "Satèl·lit";
+/* Settings «Satellite Imagery»: footer under the Server URL field */
+"pref_bg_tiles_url_hint" = "Enter an XYZ tile server address that includes {z}, {x}, and {y}, for example https://example.com/{z}/{x}/{y}.jpg";
+/* Settings «Satellite Imagery»: toggle that shows the imagery on the map */
+"pref_bg_tiles_show" = "Show on map";
+/* Settings «Satellite Imagery»: explains the area objects opacity slider */
+"pref_bg_tiles_opacity_hint" = "Controls how strongly parks, water, and other filled areas are drawn over the imagery. 0% hides them.";

@@ -910,3 +910,24 @@
 "custom_map_server_message" = "Remplacer le serveur de téléchargement de cartes par défaut utilisé pour le téléchargement des cartes. Laisser ce champ vide pour utiliser le serveur de cartes CoMaps par défaut.";
 "category_picnic" = "Table de pique-nique";
 "category_shelter" = "Abri";
+
+/* Settings: title of the satellite imagery (custom raster tiles) screen */
+"pref_bg_tiles_title" = "Imagerie satellite";
+/* Settings «Satellite Imagery»: title of the tile server URL input field */
+"pref_bg_tiles_url_title" = "URL du serveur";
+/* Settings «Satellite Imagery»: shown under the Server URL field when its value is malformed */
+"pref_bg_tiles_url_error" = "Saisissez une URL valide avec {z}/{x}/{y}";
+/* Settings «Satellite Imagery»: title of the on-disk tile cache size limit (in megabytes) */
+"pref_bg_tiles_size_title" = "Taille du cache (Mo)";
+/* Settings «Satellite Imagery»: opacity of vector area objects drawn over the imagery */
+"pref_bg_tiles_opacity_title" = "Opacité des objets surfaciques";
+/* Settings «Satellite Imagery»: legal note that the user is responsible for the custom tile source they configure */
+"pref_bg_tiles_disclaimer" = "Les sources de tuiles personnalisées sont fournies par vous. N'utilisez que les services auxquels vous êtes autorisé à accéder. Vous êtes responsable de l'attribution, des conditions de licence, des clés API, des quotas et des limites d'utilisation.";
+/* Map layers menu: toggle button for the satellite imagery layer */
+"button_layer_satellite" = "Satellite";
+/* Settings «Satellite Imagery»: footer under the Server URL field */
+"pref_bg_tiles_url_hint" = "Enter an XYZ tile server address that includes {z}, {x}, and {y}, for example https://example.com/{z}/{x}/{y}.jpg";
+/* Settings «Satellite Imagery»: toggle that shows the imagery on the map */
+"pref_bg_tiles_show" = "Show on map";
+/* Settings «Satellite Imagery»: explains the area objects opacity slider */
+"pref_bg_tiles_opacity_hint" = "Controls how strongly parks, water, and other filled areas are drawn over the imagery. 0% hides them.";

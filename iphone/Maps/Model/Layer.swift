@@ -4,6 +4,7 @@ enum Layer: String, Identifiable, CaseIterable {
     case outdoor
     case contourLines
     case buildings3d
+    case satellite
     
     
     
@@ -24,6 +25,8 @@ enum Layer: String, Identifiable, CaseIterable {
                 return String(localized: "layers_option_contour-lines")
             case .buildings3d:
                 return String(localized: "layers_option_buildings-3d")
+            case .satellite:
+                return String(localized: "button_layer_satellite")
         }
     }
     
@@ -37,6 +40,8 @@ enum Layer: String, Identifiable, CaseIterable {
                 return .LayerColors.contourLines
             case .buildings3d:
                 return .LayerColors.buildings3D
+            case .satellite:
+                return .LayerColors.satellite
         }
     }
     
@@ -50,6 +55,8 @@ enum Layer: String, Identifiable, CaseIterable {
                 return "layer.contourlines"
             case .buildings3d:
                 return "layer.buildings3d"
+            case .satellite:
+                return "layer.satellite"
         }
     }
     
@@ -64,6 +71,8 @@ enum Layer: String, Identifiable, CaseIterable {
                     return MapControls.hasContourLinesLayer
                 case .buildings3d:
                     return MapControls.hasBuildings3dLayer
+                case .satellite:
+                    return MapControls.hasSatelliteLayer
             }
         }
         set(changedIsVisible) {
@@ -74,8 +83,16 @@ enum Layer: String, Identifiable, CaseIterable {
                     MapControls.hasContourLinesLayer = changedIsVisible
                 case .buildings3d:
                     MapControls.hasBuildings3dLayer = changedIsVisible
+                case .satellite:
+                    MapControls.hasSatelliteLayer = changedIsVisible
             }
         }
+    }
+    
+    
+    /// The layers that can currently be offered (satellite only once an imagery source is set up)
+    static var availableCases: [Layer] {
+        return allCases.filter { $0 != .satellite || MapControls.isSatelliteLayerAvailable }
     }
     
     

@@ -68,6 +68,23 @@ extension MapControls {
     }
     
     
+    /// If the satellite imagery layer is being used
+    @objc static var hasSatelliteLayer: Bool {
+        get {
+            return FrameworkHelper.isBackgroundTilesEnabled()
+        }
+        set {
+            FrameworkHelper.setBackgroundTilesEnabled(newValue)
+        }
+    }
+    
+    
+    /// If a satellite imagery source is configured, so the layer can be offered at all
+    static var isSatelliteLayerAvailable: Bool {
+        return FrameworkHelper.isWellFormedBackgroundTilesURL(FrameworkHelper.backgroundTilesURL())
+    }
+    
+    
     /// The position mode
     static var positionMode: MapPositionButton.Mode {
         return MapPositionButton.Mode(rawValue: MapControls.positionModeRawValue()) ?? .locate

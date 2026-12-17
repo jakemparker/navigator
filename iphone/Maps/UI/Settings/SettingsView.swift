@@ -59,6 +59,14 @@ struct SettingsView: View {
     /// If names should be transliterated to Latin
     @State private var shouldTransliterateToLatin: Bool = false
     
+    /// If the satellite imagery layer is enabled
+    @State private var isSatelliteImageryEnabled: Bool = false
+
+
+    /// The configured satellite imagery source
+    @State private var satelliteImageryUrl: String = ""
+
+
     /// The selected bookmarks label position
     @State private var showBookmarkLabels: Bool = false
     
@@ -232,6 +240,28 @@ struct SettingsView: View {
                         Text("transliteration_title")
                     }
                     .tint(.accent)
+
+                    NavigationLink {
+                        SatelliteImageryView { enabled, url in
+                            isSatelliteImageryEnabled = enabled
+                            satelliteImageryUrl = url
+                        }
+                    } label: {
+                        HStack {
+                            Text("pref_bg_tiles_title")
+                            Spacer()
+                            Group {
+                                if satelliteImageryUrl.isEmpty {
+                                    Text("not_set")
+                                } else if isSatelliteImageryEnabled {
+                                    Text("on")
+                                } else {
+                                    Text("off")
+                                }
+                            }
+                            .foregroundStyle(.gray)
+                        }
+                    }
                 } header: {
                     HStack(spacing: 4) {
                         Image(systemName: "map")
@@ -365,6 +395,8 @@ struct SettingsView: View {
             hasAutomaticDownload = Settings.hasAutomaticDownload
             selectedMobileDataPolicy = Settings.mobileDataPolicy
             customMapDownloadUrl = Settings.customMapDownloadUrl
+            isSatelliteImageryEnabled = FrameworkHelper.isBackgroundTilesEnabled()
+            satelliteImageryUrl = FrameworkHelper.backgroundTilesURL()
             selectedPowerSavingMode = Settings.powerSavingMode
             selectedDistanceUnit = Settings.distanceUnit
             selectedAppearance = Settings.appearance

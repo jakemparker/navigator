@@ -332,6 +332,7 @@
 		676507611C10559B00830BB3 /* colors.txt in Resources */ = {isa = PBXBuildFile; fileRef = 452FCA3A1B6A3DF7007019AB /* colors.txt */; };
 		6B9978361C89A316003B8AA0 /* editor.config in Resources */ = {isa = PBXBuildFile; fileRef = 6B9978341C89A316003B8AA0 /* editor.config */; };
 		6F6D3995304DEB01005FDA3E /* CustomMapServerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F6D3992304DEAF3005FDA3E /* CustomMapServerView.swift */; };
+		8E20D3B9FB65BA153E6CD6F2 /* SatelliteImageryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A793AF8C14C330E970321CF9 /* SatelliteImageryView.swift */; };
 		847721EC30B7743600EBE9C7 /* MWMRoutePlan.mm in Sources */ = {isa = PBXBuildFile; fileRef = 847721EB30B7743200EBE9C7 /* MWMRoutePlan.mm */; };
 		8481206E2FEF165300D4AC63 /* MWMRouteStepInfo.mm in Sources */ = {isa = PBXBuildFile; fileRef = 8481206D2FEF164D00D4AC63 /* MWMRouteStepInfo.mm */; };
 		848120712FEF1FA100D4AC63 /* DirectionsPreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848120702FEF1F9400D4AC63 /* DirectionsPreviewViewController.swift */; };
@@ -1231,6 +1232,7 @@
 		6A59F274395E994905F2FC5A /* lo */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lo; path = lo.lproj/LocalizableTypes.strings; sourceTree = "<group>"; };
 		6B9978341C89A316003B8AA0 /* editor.config */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = editor.config; path = ../../data/editor.config; sourceTree = "<group>"; };
 		6F6D3992304DEAF3005FDA3E /* CustomMapServerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomMapServerView.swift; sourceTree = "<group>"; };
+		A793AF8C14C330E970321CF9 /* SatelliteImageryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SatelliteImageryView.swift; sourceTree = "<group>"; };
 		7DD5EF3D356DB651301F7A39 /* gsw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = gsw; path = gsw.lproj/Localizable.strings; sourceTree = "<group>"; };
 		7E29E51AE1F2D86F512D7296 /* sr-Latn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "sr-Latn"; path = "sr-Latn.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		80BB11C06B3C63B063AC0ED8 /* ta */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ta; path = ta.lproj/LocalizableTypes.strings; sourceTree = "<group>"; };
@@ -3812,6 +3814,7 @@
 			isa = PBXGroup;
 			children = (
 				6F6D3992304DEAF3005FDA3E /* CustomMapServerView.swift */,
+				A793AF8C14C330E970321CF9 /* SatelliteImageryView.swift */,
 				279367592E1BE17300AA5C3D /* SettingsView.swift */,
 				27AF184B2E1D5A2700CD41E2 /* SettingsNavigationView.swift */,
 				272F1F352E0EE00B00FA52EF /* Profile */,
@@ -4327,6 +4330,7 @@
 				ED2D745E2D1433DE00660FBF /* TrackRecordingActivityManager.swift in Sources */,
 				3D15ACEE2155117000F725D5 /* MWMObjectsCategorySelectorDataSource.mm in Sources */,
 				6F6D3995304DEB01005FDA3E /* CustomMapServerView.swift in Sources */,
+				8E20D3B9FB65BA153E6CD6F2 /* SatelliteImageryView.swift in Sources */,
 				272F1F392E0EE09000FA52EF /* ExistingProfileView.swift in Sources */,
 				3454D7D11E07F045004AF2AD /* UIImage+RGBAData.m in Sources */,
 				6741A9B71BF340DE002C974C /* EAGLView.mm in Sources */,
