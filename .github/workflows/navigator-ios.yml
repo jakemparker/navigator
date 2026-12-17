@@ -78,8 +78,14 @@ jobs:
           brew install qt optipng
           pip3 install "protobuf<3.21" --break-system-packages
 
+      # CoMaps lists kothic, protobuf and just_gtfs with relative URLs (../kothic.git), which on
+      # GitHub point at repositories this fork doesn't have; fetch them from CoMaps on Codeberg.
       - name: Check out submodules
-        run: git submodule update --depth 1 --init --recursive --jobs=$(($(sysctl -n hw.logicalcpu) * 20))
+        run: |
+          for repo in kothic protobuf just_gtfs; do
+            git config --global url."https://codeberg.org/comaps/$repo.git".insteadOf "https://github.com/${{ github.repository_owner }}/$repo.git"
+          done
+          git submodule update --depth 1 --init --recursive --jobs=$(($(sysctl -n hw.logicalcpu) * 20))
 
       - name: Configure repository
         run: ./configure.sh
