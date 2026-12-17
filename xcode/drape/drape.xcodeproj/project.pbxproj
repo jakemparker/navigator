@@ -412,7 +412,6 @@
 				845609C830352AE500414BB4 /* accessibility_presenter.hpp */,
 				845609C930352AE500414BB4 /* accessibility_presenter.cpp */,
 				845609CA30352AE500414BB4 /* accessibility_traits.hpp */,
-				6729A4FF1A69213A007D5872 /* attribute_buffer_mutator.cpp */,
 				6729A5001A69213A007D5872 /* attribute_buffer_mutator.hpp */,
 				6729A4FF1A69213A007D5872 /* attribute_buffer_mutator.cpp */,
 				6729A5021A69213A007D5872 /* attribute_provider.hpp */,
